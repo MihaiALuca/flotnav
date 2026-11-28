@@ -1,151 +1,169 @@
 <!DOCTYPE html>
-<html lang="ro" class="scroll-smooth">
+<html lang="ro">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Flotnav — Administrare Simplă pentru Nave și Flote Fluviale & Maritime</title>
-    <script src="https://tailwindcss.com"></script>
-    <script defer src="https://jsdelivr.net"></script>
+    <title>Flotnav — Administrare Simplă pentru Nave și Flote | Dunărea &amp; Mare</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        .bg-maritime-deep {
-            background-color: #05161e;
-            background-image: radial-gradient(circle at 80% 10%, rgba(13, 148, 136, 0.18), transparent 45%),
-                              radial-gradient(circle at 15% 80%, rgba(225, 29, 72, 0.12), transparent 40%);
+        :root {
+            --navy-dark: #05161e;
+            --navy-mid: #0a2431;
+            --teal-accent: #14b8a6;
+            --teal-light: #5eead4;
+            --red-buoy: #e11d48;
+            --red-buoy-hover: #f43f5e;
+            --bg-light: #f2f7f7;
+            --text-dark: #061822;
+            --text-muted: #475569;
         }
-        .wave-pattern {
-            background-image: radial-gradient(rgba(20, 184, 166, 0.15) 1px, transparent 1px);
-            background-size: 24px 24px;
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; }
+        body { background-color: var(--bg-light); color: var(--text-dark); line-height: 1.6; }
+
+        /* Navbar */
+        header {
+            background: rgba(5, 22, 30, 0.92);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(20, 184, 166, 0.25);
         }
-    </style>
-</head>
-<body class="bg-[#f4f8f8] text-slate-800 font-sans antialiased">
+        .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+        .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 74px; }
+        .logo { display: flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; font-size: 24px; font-weight: 800; letter-spacing: -0.5px; }
+        .logo-badge {
+            width: 38px; height: 38px; border-radius: 10px;
+            background: linear-gradient(135deg, #14b8a6, #0f766e);
+            display: flex; align-items: center; justify-content: center;
+            color: #fff; font-weight: 800; position: relative;
+        }
+        .logo-dot {
+            position: absolute; top: -3px; right: -3px; width: 11px; height: 11px;
+            border-radius: 50%; background: var(--red-buoy); border: 2px solid var(--navy-dark);
+        }
+        .logo span { color: var(--teal-light); }
+        .nav-links { display: flex; gap: 32px; }
+        .nav-links a { color: #cbd5e1; text-decoration: none; font-size: 14px; font-weight: 600; transition: 0.2s; }
+        .nav-links a:hover { color: var(--teal-light); }
+        .btn-red {
+            background: var(--red-buoy); color: #fff; padding: 11px 22px; border-radius: 10px;
+            text-decoration: none; font-weight: 700; font-size: 14px; border: none; cursor: pointer;
+            transition: 0.2s; display: inline-block; box-shadow: 0 6px 20px rgba(225, 29, 72, 0.35);
+        }
+        .btn-red:hover { background: var(--red-buoy-hover); transform: translateY(-1px); }
 
-    <!-- Bara de navigare -->
-    <header class="bg-[#05161e]/95 backdrop-blur-md sticky top-0 z-50 border-b border-teal-900/50">
-        <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-            <a href="#" class="flex items-center gap-3 text-white font-bold text-2xl tracking-tight">
-                <span class="relative w-9 h-9 rounded-lg bg-gradient-to-br from-teal-500 to-cyan-700 flex items-center justify-center text-white font-extrabold shadow-md">
-                    F
-                    <span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-rose-600 ring-2 ring-[#05161e]"></span>
-                </span>
-                <span>Flot<span class="text-teal-400">nav</span></span>
-            </a>
+        /* Hero cu Dunarea la Galati pe fundal */
+        .hero {
+            position: relative;
+            min-height: 620px;
+            display: flex;
+            align-items: center;
+            color: #fff;
+            background-color: var(--navy-dark);
+            background-image:
+                linear-gradient(135deg, rgba(5, 22, 30, 0.90) 0%, rgba(8, 38, 48, 0.78) 55%, rgba(5, 22, 30, 0.88) 100%),
+                url('https://wikimedia.org');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            border-bottom: 4px solid var(--red-buoy);
+            padding: 90px 0;
+        }
+        .hero-content { max-width: 780px; margin: 0 auto; text-align: center; }
+        .pill {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: rgba(13, 148, 136, 0.2); border: 1px solid rgba(94, 234, 212, 0.35);
+            color: var(--teal-light); padding: 7px 16px; border-radius: 999px;
+            font-size: 13px; font-weight: 600; margin-bottom: 22px;
+        }
+        .pill-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--red-buoy); }
+        .hero h1 { font-size: clamp(34px, 5vw, 56px); font-weight: 800; line-height: 1.12; letter-spacing: -1px; margin-bottom: 20px; }
+        .hero h1 span { color: var(--teal-light); }
+        .hero p { font-size: 18px; color: #e2e8f0; max-width: 660px; margin: 0 auto 34px; }
+        .hero-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+        .btn-outline {
+            background: rgba(10, 36, 49, 0.85); color: var(--teal-light); padding: 14px 28px;
+            border-radius: 12px; text-decoration: none; font-weight: 600; font-size: 15px;
+            border: 1px solid rgba(94, 234, 212, 0.4); transition: 0.2s;
+        }
+        .btn-outline:hover { background: rgba(20, 184, 166, 0.2); }
+        .hero .btn-red { padding: 15px 30px; font-size: 15px; border-radius: 12px; }
+        .location-tag {
+            margin-top: 38px; font-size: 12px; color: rgba(203, 213, 225, 0.75);
+            letter-spacing: 0.5px;
+        }
 
-            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-teal-100/80">
-                <a href="#functionalitati" class="hover:text-teal-300 transition">Avantaje</a>
-                <a href="#demo-permisiuni" class="hover:text-teal-300 transition">Selecție & Drepturi Navă</a>
-                <a href="#contact" class="hover:text-teal-300 transition">Solicită Acces</a>
-            </nav>
+        /* Sectiune Avantaje */
+        .section { padding: 85px 0; }
+        .section-head { text-align: center; max-width: 640px; margin: 0 auto 54px; }
+        .kicker { color: var(--red-buoy); font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; }
+        .section-head h2 { font-size: 34px; font-weight: 800; margin-top: 8px; color: var(--navy-dark); }
+        .section-head p { color: var(--text-muted); margin-top: 10px; font-size: 16px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 26px; }
+        .card {
+            background: #fff; padding: 34px; border-radius: 18px;
+            border: 1px solid rgba(15, 118, 110, 0.14);
+            box-shadow: 0 10px 30px rgba(5, 22, 30, 0.04);
+        }
+        .card-num {
+            width: 46px; height: 46px; border-radius: 12px; background: var(--navy-mid);
+            color: var(--teal-light); display: flex; align-items: center; justify-content: center;
+            font-weight: 800; font-size: 18px; margin-bottom: 20px;
+        }
+        .card-num.red { background: var(--red-buoy); color: #fff; }
+        .card h3 { font-size: 20px; font-weight: 700; margin-bottom: 10px; }
+        .card p { color: var(--text-muted); font-size: 15px; }
 
-            <a href="#contact" class="px-5 py-2.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-semibold text-sm transition shadow-lg shadow-rose-900/30">
-                Intră în platformă
-            </a>
-        </div>
-    </header>
+        /* Simulator Interactiv */
+        .sim-section { background: var(--navy-dark); color: #fff; padding: 85px 0; border-top: 1px solid rgba(20,184,166,0.2); border-bottom: 1px solid rgba(20,184,166,0.2); }
+        .sim-section .section-head h2 { color: #fff; }
+        .sim-section .section-head p { color: #94a3b8; }
+        .role-switch { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 32px; }
+        .role-btn {
+            padding: 13px 22px; border-radius: 12px; font-size: 14px; font-weight: 700;
+            border: 1px solid rgba(20, 184, 166, 0.35); background: var(--navy-mid);
+            color: #cbd5e1; cursor: pointer; transition: 0.2s;
+        }
+        .role-btn.active-admin { background: var(--teal-accent); color: var(--navy-dark); border-color: var(--teal-accent); }
+        .role-btn.active-op { background: var(--red-buoy); color: #fff; border-color: var(--red-buoy); }
 
-    <!-- Secțiunea Principală (Hero) -->
-    <section class="bg-maritime-deep text-white py-20 md:py-28 px-6 relative overflow-hidden border-b-4 border-rose-600">
-        <div class="absolute inset-0 wave-pattern opacity-40 pointer-events-none"></div>
-        <div class="max-w-5xl mx-auto text-center space-y-6 relative z-10">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-teal-950/80 border border-teal-500/30 text-teal-300 text-sm font-medium">
-                <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
-                Management naval & fluvial fără complicații
-            </div>
+        .sim-box {
+            background: var(--navy-mid); border: 1px solid rgba(20, 184, 166, 0.3);
+            border-radius: 20px; padding: 32px; box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+        }
+        .sim-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; padding-bottom: 24px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+        .ship-list { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+        .ship-btn {
+            padding: 10px 18px; border-radius: 10px; background: var(--navy-dark);
+            border: 1px solid rgba(20, 184, 166, 0.3); color: #cbd5e1; font-weight: 600;
+            font-size: 14px; cursor: pointer; transition: 0.2s;
+        }
+        .ship-btn.selected { border-color: var(--teal-light); background: rgba(20, 184, 166, 0.2); color: #fff; }
+        .status-badge { padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+        .badge-admin { background: rgba(20, 184, 166, 0.2); color: var(--teal-light); }
+        .badge-op { background: rgba(225, 29, 72, 0.22); color: #fda4af; }
 
-            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight leading-tight">
-                Administrează o navă sau o întreagă flotă, <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-300 to-emerald-400">simplu și clar.</span>
-            </h1>
+        .sim-details { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 24px; }
+        .detail-card { background: rgba(5, 22, 30, 0.7); padding: 20px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.07); }
+        .detail-label { font-size: 12px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px; }
+        .detail-val { font-size: 19px; font-weight: 700; color: #fff; margin-top: 6px; }
+        .detail-sub { font-size: 13px; color: var(--teal-light); margin-top: 4px; }
+        .detail-sub.red { color: #fda4af; }
 
-            <p class="text-lg md:text-xl text-slate-300 max-w-3xl mx-auto leading-relaxed">
-                Un singur panou intuitiv pentru operarea navelor fluviale și maritime. Fiecare utilizator își selectează nava alocată și vede exclusiv datele la care i-ai acordat drepturi.
-            </p>
+        /* Contact */
+        .form-card { max-width: 580px; margin: 0 auto; background: #fff; padding: 38px; border-radius: 20px; border: 1px solid rgba(15,118,110,0.15); box-shadow: 0 15px 35px rgba(5,22,30,0.05); }
+        .form-group { margin-bottom: 18px; }
+        .form-group label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; color: var(--navy-dark); }
+        .form-group input, .form-group select {
+            width: 100%; padding: 13px 16px; border-radius: 10px; border: 1px solid #cbd5e1;
+            font-size: 15px; font-family: inherit;
+        }
+        .form-group input:focus, .form-group select:focus { outline: none; border-color: var(--teal-accent); }
 
-            <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
-                <a href="#demo-permisiuni" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-base transition shadow-xl shadow-rose-950/50">
-                    Testează selecția navei
-                </a>
-                <a href="#contact" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-[#0b2733] hover:bg-[#103545] text-teal-200 font-semibold text-base border border-teal-700/60 transition">
-                    Cere cont pentru flota ta
-                </a>
-            </div>
-        </div>
-    </section>
+        footer { background: var(--navy-dark); color: #94a3b8; text-align: center; padding: 32px 24px; font-size: 14px; border-top: 3px solid var(--red-buoy); }
 
-    <!-- Avantaje Cheie -->
-    <section id="functionalitati" class="py-20 px-6 max-w-6xl mx-auto">
-        <div class="text-center max-w-2xl mx-auto mb-16">
-            <span class="text-rose-600 font-bold text-xs uppercase tracking-widest">Control Total & Simplitate</span>
-            <h2 class="text-3xl md:text-4xl font-bold text-[#061822] mt-2">Construit pentru realitatea de la bord și birou</h2>
-            <p class="text-slate-600 mt-3">Fără meniuri complicate sau funcții inutile. Totul este organizat clar pe fiecare navă în parte.</p>
-        </div>
-
-        <div class="grid md:grid-cols-3 gap-8">
-            <div class="bg-white p-8 rounded-2xl shadow-sm border border-teal-900/10 hover:border-teal-500/40 transition relative overflow-hidden">
-                <div class="w-12 h-12 rounded-xl bg-[#07222e] text-teal-400 flex items-center justify-center font-bold text-xl mb-5 border border-teal-700/40">
-                    01
-                </div>
-                <h3 class="text-xl font-bold text-[#061822] mb-2">O navă sau zeci de nave</h3>
-                <p class="text-slate-600 leading-relaxed">
-                    Indiferent dacă operezi o singură navă sau o flotă completă de împingătoare, barje și remorchere, administrarea rămâne la fel de ușoară.
-                </p>
-            </div>
-
-            <div class="bg-white p-8 rounded-2xl shadow-sm border border-teal-900/10 hover:border-rose-500/40 transition relative overflow-hidden">
-                <div class="w-12 h-12 rounded-xl bg-rose-600 text-white flex items-center justify-center font-bold text-xl mb-5 shadow-md shadow-rose-600/20">
-                    02
-                </div>
-                <h3 class="text-xl font-bold text-[#061822] mb-2">Izolare strictă a drepturilor</h3>
-                <p class="text-slate-600 leading-relaxed">
-                    Tu acorzi permisiunile. Comandantul sau operatorul selectează nava sa și nu poate vedea sau accesa alte nave din flotă la care nu are drepturi.
-                </p>
-            </div>
-
-            <div class="bg-white p-8 rounded-2xl shadow-sm border border-teal-900/10 hover:border-teal-500/40 transition relative overflow-hidden">
-                <div class="w-12 h-12 rounded-xl bg-[#07222e] text-teal-400 flex items-center justify-center font-bold text-xl mb-5 border border-teal-700/40">
-                    03
-                </div>
-                <h3 class="text-xl font-bold text-[#061822] mb-2">Acces rapid de oriunde</h3>
-                <p class="text-slate-600 leading-relaxed">
-                    Funcționează fluent pe telefon, tabletă sau laptop, direct din timonerie, din port sau de la sediul companiei.
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Simulator Interactiv de Selecție și Permisiuni -->
-    <section id="demo-permisiuni" class="py-20 px-6 bg-[#061822] text-white border-y border-teal-900/60" x-data="{ role: 'admin', selectedShip: 'M/N Dunărea 1' }">
-        <div class="max-w-5xl mx-auto">
-            <div class="text-center max-w-2xl mx-auto mb-12">
-                <span class="text-rose-500 font-bold text-xs uppercase tracking-widest">Demonstrație Interactivă</span>
-                <h2 class="text-3xl md:text-4xl font-bold mt-2">Selectarea navei și controlul vizibilității</h2>
-                <p class="text-teal-100/70 mt-3">
-                    Comută între contul tău de <strong>Administrator Flotă</strong> și contul unui <strong>Utilizator restricționat</strong> pentru a vedea cum dispar automat navele la care nu are drepturi.
-                </p>
-            </div>
-
-            <!-- Butoane Comutare Rol -->
-            <div class="flex flex-wrap justify-center gap-3 mb-8">
-                <button @click="role = 'admin'; selectedShip = 'M/N Dunărea 1'"
-                    :class="role === 'admin' ? 'bg-teal-500 text-[#05161e] font-bold shadow-lg shadow-teal-500/20' : 'bg-[#0b2633] text-teal-200 hover:bg-[#103445] border border-teal-800'"
-                    class="px-5 py-3 rounded-xl text-sm transition cursor-pointer">
-                    ⚓ Cont Administrator (Tu — vezi toate navele)
-                </button>
-                <button @click="role = 'operator'; selectedShip = 'M/N Dunărea 1'"
-                    :class="role === 'operator' ? 'bg-rose-600 text-white font-bold shadow-lg shadow-rose-600/30' : 'bg-[#0b2633] text-teal-200 hover:bg-[#103445] border border-teal-800'"
-                    class="px-5 py-3 rounded-xl text-sm transition cursor-pointer">
-                    🔒 Cont Operator (Drept doar pe „M/N Dunărea 1”)
-                </button>
-            </div>
-
-            <!-- Panou de Comandă Simulat -->
-            <div class="bg-[#0a2330] border border-teal-800/70 rounded-2xl p-6 md:p-8 shadow-2xl">
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-teal-900/80">
-                    <div>
-                        <p class="text-xs text-teal-300/80 uppercase tracking-wider font-semibold">1. Selectează nava din lista disponibilă contului tău:</p>
-                        <div class="mt-3 flex flex-wrap gap-2.5">
-                            <!-- Nava 1 (vizibilă pentru amândoi) -->
-                            <button @click="selectedShip = 'M/N Dunărea 1'"
-                                :class="selectedShip === 'M/N Dunărea 1' ? 'border-teal-400 bg-teal-500/20 text-white ring-1 ring-teal-400' : 'border-teal-800 bg-[#061822] text-teal-200/70 hover:text-white'"
-                                class="px-4 py-2.5 rounded-xl border text-sm font-semibold transition cursor-pointer">
-                                🚢 M/N Dunărea 1
-                            </button>
+        @media (max-width: 768px) {

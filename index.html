@@ -1,1012 +1,158 @@
 <!DOCTYPE html>
 <html lang="ro">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Flotnav — Management naval și fluvial la Galați</title>
-<meta name="description" content="Flotnav este platforma de management naval și fluvial pentru portul Galați. Simulator interactiv pentru Nava Camelia, cu drepturi separate pe fiecare navă.">
-<meta name="theme-color" content="#05161e">
-<style>
-:root {
-  --navy: #05161e;
-  --navy-2: #0b2836;
-  --navy-3: #12384a;
-  --teal: #14b8a6;
-  --teal-2: #5eead4;
-  --teal-deep: #0f766e;
-  --red: #e11d48;
-  --red-2: #fb7185;
-  --bg: #f3f7f7;
-  --paper: #ffffff;
-  --text: #071820;
-  --muted: #4b6070;
-  --line: rgba(15, 118, 110, 0.16);
-  --shadow: 0 16px 40px rgba(5, 22, 30, 0.08);
-  --radius: 18px;
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0;
-  font-family: "Segoe UI", system-ui, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.55;
-}
-img, svg { max-width: 100%; }
-a { color: inherit; }
-button, input, select, textarea { font: inherit; }
-.wrap { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
-.skip {
-  position: absolute;
-  left: 12px;
-  top: -40px;
-  background: #fff;
-  color: var(--navy);
-  padding: 8px 12px;
-  z-index: 20;
-}
-.skip:focus { top: 12px; }
-
-header {
-  position: sticky;
-  top: 0;
-  z-index: 30;
-  background: rgba(5, 22, 30, 0.94);
-  border-bottom: 1px solid rgba(94, 234, 212, 0.25);
-  backdrop-filter: blur(10px);
-}
-.nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 74px;
-  gap: 16px;
-}
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  text-decoration: none;
-  color: #fff;
-  font-weight: 800;
-  font-size: 22px;
-  letter-spacing: -0.03em;
-}
-.mark {
-  width: 38px;
-  height: 38px;
-  border-radius: 11px;
-  display: grid;
-  place-items: center;
-  background: linear-gradient(145deg, var(--teal), #0f766e);
-  position: relative;
-  font-size: 18px;
-}
-.mark i {
-  position: absolute;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--red);
-  border: 2px solid var(--navy);
-  top: -3px;
-  right: -3px;
-}
-.logo em { font-style: normal; color: var(--teal-2); }
-.links { display: flex; align-items: center; gap: 22px; }
-.links a { color: #d5e4ea; text-decoration: none; font-size: 14px; font-weight: 650; }
-.links a:hover { color: var(--teal-2); }
-.nav-toggle {
-  display: none;
-  background: transparent;
-  color: #fff;
-  border: 1px solid rgba(94, 234, 212, 0.4);
-  border-radius: 10px;
-  padding: 8px 12px;
-}
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  border-radius: 12px;
-  padding: 12px 18px;
-  text-decoration: none;
-  border: 0;
-  cursor: pointer;
-  font-weight: 750;
-}
-.btn-red { background: var(--red); color: #fff; box-shadow: 0 8px 22px rgba(225, 29, 72, 0.28); }
-.btn-red:hover { background: #be123c; }
-.btn-ghost {
-  background: rgba(8, 36, 48, 0.75);
-  color: var(--teal-2);
-  border: 1px solid rgba(94, 234, 212, 0.45);
-}
-.btn-ghost:hover { background: rgba(20, 184, 166, 0.16); }
-.btn-teal { background: var(--teal); color: var(--navy); }
-.btn-teal:hover { background: var(--teal-2); }
-.btn[disabled] { opacity: 0.45; cursor: not-allowed; }
-
-.hero {
-  position: relative;
-  color: #fff;
-  background:
-    radial-gradient(900px 420px at 80% 10%, rgba(20, 184, 166, 0.2), transparent 60%),
-    linear-gradient(180deg, #04141c 0%, #0a3142 55%, #071e2a 100%);
-  overflow: hidden;
-  padding: 72px 0 96px;
-}
-.hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 42px; align-items: center; }
-.kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  border: 1px solid rgba(94, 234, 212, 0.45);
-  background: rgba(5, 22, 30, 0.55);
-  color: var(--teal-2);
-  border-radius: 999px;
-  padding: 6px 12px;
-  font-size: 13px;
-  font-weight: 700;
-}
-.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--red); }
-h1 { font-size: clamp(34px, 5vw, 58px); line-height: 1.05; letter-spacing: -0.04em; margin: 16px 0; }
-h1 span { color: var(--teal-2); }
-.lead { font-size: 18px; color: #d7e6ec; max-width: 620px; margin: 0 0 26px; }
-.actions { display: flex; flex-wrap: wrap; gap: 12px; }
-.meta { margin-top: 22px; color: #b7c9d1; font-size: 14px; }
-.hero-card {
-  background: rgba(8, 32, 44, 0.82);
-  border: 1px solid rgba(94, 234, 212, 0.28);
-  border-radius: 22px;
-  padding: 18px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
-}
-.river {
-  position: relative;
-  height: 210px;
-  border-radius: 16px;
-  background: linear-gradient(180deg, #0e4c5c, #083040 40%, #062433);
-  overflow: hidden;
-}
-.river .lane {
-  position: absolute;
-  left: 6%;
-  right: 6%;
-  top: 50%;
-  height: 0;
-  border-top: 2px dashed rgba(94, 234, 212, 0.55);
-}
-.port-flag, .ship-pin { position: absolute; transform: translate(-50%, -50%); }
-.port-flag { top: 28%; font-size: 12px; font-weight: 800; color: #fff; text-align: center; }
-.port-flag b { display: block; width: 10px; height: 10px; border-radius: 50%; background: var(--red); margin: 0 auto 4px; }
-.ship-pin { top: 62%; font-size: 26px; filter: drop-shadow(0 6px 8px rgba(0,0,0,.35)); }
-.hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
-.hero-stats div { background: rgba(5, 22, 30, 0.55); border-radius: 12px; padding: 10px; }
-.hero-stats strong { display: block; color: #fff; font-size: 16px; }
-.hero-stats span { color: #9fb4be; font-size: 12px; }
-.wave { position: absolute; left: 0; right: 0; bottom: -1px; height: 54px; }
-
-section { padding: 78px 0; }
-.section-head { max-width: 680px; margin: 0 auto 36px; text-align: center; }
-.section-head p { color: var(--muted); margin: 8px 0 0; }
-.eyebrow { color: var(--red); font-size: 12px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
-h2 { font-size: clamp(28px, 3vw, 40px); letter-spacing: -0.03em; margin: 8px 0; }
-.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-.card, .panel, .dossier, form {
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-}
-.card { padding: 24px; }
-.num {
-  width: 42px; height: 42px; border-radius: 12px;
-  display: grid; place-items: center; font-weight: 800;
-  background: var(--navy-2); color: var(--teal-2); margin-bottom: 14px;
-}
-.num.hot { background: var(--red); color: #fff; }
-.card h3 { margin: 0 0 8px; }
-.card p, .split p { color: var(--muted); margin: 0; }
-
-.split { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-.panel { padding: 24px; }
-.panel h3 { margin-top: 0; }
-.panel ul { margin: 12px 0 0; padding-left: 18px; }
-.panel li + li { margin-top: 6px; }
-.panel.admin { border-top: 4px solid var(--teal); }
-.panel.cmd { border-top: 4px solid var(--red); }
-
-.sim { background: var(--navy); color: #e8f3f6; }
-.sim .section-head p { color: #a9c0ca; }
-.console {
-  background: var(--navy-2);
-  border: 1px solid rgba(94, 234, 212, 0.28);
-  border-radius: 24px;
-  padding: 18px;
-}
-.console-top, .row, .metrics, .fleet, .status-row, .dest-row { display: flex; flex-wrap: wrap; gap: 10px; }
-.console-top { justify-content: space-between; align-items: center; margin-bottom: 14px; }
-.role { display: flex; gap: 8px; flex-wrap: wrap; }
-.role button, .status-row button, .dest-row button, .mini {
-  border-radius: 999px;
-  border: 1px solid rgba(94, 234, 212, 0.35);
-  background: #082330;
-  color: #d5e7ee;
-  padding: 9px 14px;
-  cursor: pointer;
-  font-weight: 700;
-}
-.role button[aria-pressed="true"], .status-row button[aria-pressed="true"], .dest-row button[aria-pressed="true"] {
-  background: var(--teal);
-  color: var(--navy);
-  border-color: var(--teal);
-}
-.status-row button.alarm[aria-pressed="true"] { background: var(--red); color: #fff; border-color: var(--red); }
-.clock { color: var(--teal-2); font-variant-numeric: tabular-nums; font-weight: 700; }
-.fleet { margin: 8px 0 14px; }
-.ship-card {
-  text-align: left;
-  min-width: 200px;
-  flex: 1;
-  border-radius: 14px;
-  padding: 12px;
-  border: 1px solid rgba(255,255,255,0.08);
-  background: #071c27;
-  color: #fff;
-  cursor: pointer;
-}
-.ship-card small { display: block; color: #9fb4be; font-weight: 600; }
-.ship-card.on { border-color: var(--teal-2); box-shadow: inset 0 0 0 1px var(--teal); }
-.ship-card.locked { opacity: 0.72; }
-.layout { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 14px; }
-.map {
-  position: relative;
-  min-height: 320px;
-  border-radius: 18px;
-  background:
-    linear-gradient(90deg, rgba(225,29,72,0.15), transparent 12%, transparent 88%, rgba(20,184,166,0.15)),
-    linear-gradient(180deg, #0f5870, #073044 48%, #04202c);
-  overflow: hidden;
-}
-.map .axis {
-  position: absolute; left: 16px; right: 16px; top: 54%;
-  border-top: 2px dashed rgba(255,255,255,0.35);
-}
-.tick { position: absolute; top: 58%; transform: translateX(-50%); font-size: 11px; color: #d5e7ee; }
-.buoy { position: absolute; width: 12px; height: 12px; border-radius: 50%; top: 42%; }
-.buoy.red { background: var(--red-2); }
-.buoy.green { background: var(--teal-2); }
-.map-ship, .map-flag { position: absolute; top: 46%; transform: translate(-50%, -70%); }
-.map-ship { font-size: 28px; z-index: 2; }
-.map-flag { top: 24%; font-size: 12px; font-weight: 800; color: #fff; text-align: center; }
-.banner {
-  margin-top: 12px;
-  padding: 10px 12px;
-  border-radius: 12px;
-  background: rgba(5, 22, 30, 0.45);
-  color: #d7eef2;
-  min-height: 44px;
-}
-.banner.warn { background: rgba(225, 29, 72, 0.22); color: #fecdd3; }
-.controls { display: grid; gap: 12px; }
-.box { background: #071c27; border-radius: 16px; padding: 14px; border: 1px solid rgba(255,255,255,0.06); }
-.box h3 { margin: 0 0 10px; font-size: 16px; }
-label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
-input[type="range"] { width: 100%; accent-color: var(--teal); }
-.metrics { margin-top: 4px; }
-.metric { flex: 1; min-width: 110px; background: #082330; border-radius: 12px; padding: 10px; }
-.metric span { display: block; color: #93aab4; font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; }
-.metric strong { font-size: 18px; }
-.fuel { height: 10px; border-radius: 99px; background: #123140; overflow: hidden; margin-top: 8px; }
-.fuel b { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--red), var(--teal)); }
-.journal { display: flex; gap: 8px; }
-.journal input, .field input, .field select, .field textarea {
-  width: 100%;
-  border-radius: 12px;
-  border: 1px solid #c5d5dc;
-  padding: 12px;
-  background: #fff;
-  color: var(--text);
-}
-.journal input { border-color: rgba(255,255,255,0.14); background: #0b2836; color: #fff; }
-.log { list-style: none; margin: 10px 0 0; padding: 0; max-height: 180px; overflow: auto; }
-.log li { padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 14px; }
-.log time { color: var(--teal-2); margin-right: 6px; font-weight: 700; }
-.toast {
-  min-height: 24px;
-  color: #fecdd3;
-  font-weight: 700;
-}
-.hidden { display: none !important; }
-
-.contact-grid { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 22px; align-items: start; }
-form { padding: 22px; }
-.field { margin-bottom: 12px; }
-.err { color: var(--red); font-size: 13px; min-height: 18px; }
-.ok {
-  background: #ecfdf8;
-  border: 1px solid rgba(15, 118, 110, 0.25);
-  color: var(--teal-deep);
-  border-radius: 12px;
-  padding: 12px;
-  margin-bottom: 12px;
-}
-.saved { margin-top: 14px; }
-.saved article { padding: 10px 0; border-top: 1px solid var(--line); }
-footer { background: var(--navy); color: #9fb4be; text-align: center; padding: 28px 16px; }
-footer strong { color: #fff; }
-
-@media (max-width: 900px) {
-  .hero-grid, .cards, .split, .layout, .contact-grid { grid-template-columns: 1fr; }
-  .nav-toggle { display: inline-flex; }
-  .links {
-    display: none;
-    position: absolute;
-    top: 74px;
-    left: 0; right: 0;
-    background: var(--navy);
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 12px 18px 18px;
-    border-bottom: 1px solid rgba(94, 234, 212, 0.25);
-  }
-  .links.open { display: flex; }
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flotnav — Administrare Nave și Flote | Dunărea la Galați</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="skip" href="#continut">Sari la conținut</a>
-<header>
-  <div class="wrap nav">
-    <a class="logo" href="#sus"><span class="mark" aria-hidden="true">⚓<i></i></span>Flot<em>nav</em></a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="meniu">Meniu</button>
-    <nav id="meniu" class="links">
-      <a href="#platforma">Platformă</a>
-      <a href="#drepturi">Drepturi</a>
-      <a href="#simulator">Simulator Camelia</a>
-      <a href="#contact">Solicită acces</a>
-      <a class="btn btn-red" href="#simulator">Deschide simulatorul</a>
-    </nav>
-  </div>
-</header>
 
-<main id="continut">
-  <section class="hero" id="sus">
-    <div class="wrap hero-grid">
-      <div>
-        <div class="kicker"><span class="dot"></span> Management naval și fluvial · Portul Galați</div>
-        <h1>Nava Camelia, sub control. <span>Flota, doar pentru cine are drept.</span></h1>
-        <p class="lead">Flotnav ține evidența navei, a convoiului și a drepturilor de acces pentru operatori de pe Dunăre, din timonerie sau de la biroul din Galați.</p>
-        <div class="actions">
-          <a class="btn btn-red" href="#simulator">Condu Nava Camelia</a>
-          <a class="btn btn-ghost" href="#contact">Cere cont pentru flotă</a>
-        </div>
-        <p class="meta">Dunăre, km 150 · Galați · datele din simulator sunt demonstrative</p>
-      </div>
-      <div class="hero-card">
-        <div class="river" aria-hidden="true">
-          <div class="lane"></div>
-          <div class="port-flag" style="left:18%"><b></b>Brăila</div>
-          <div class="port-flag" style="left:58%"><b></b>Galați</div>
-          <div class="ship-pin" style="left:58%">🚢</div>
-        </div>
-        <div class="hero-stats">
-          <div><strong>Camelia</strong><span>împingător fluvial</span></div>
-          <div><strong>km 150</strong><span>sector Galați</span></div>
-          <div><strong>1 cont</strong><span>o navă vizibilă</span></div>
-        </div>
-      </div>
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo"><span class="badge">⚓<span class="dot"></span></span>Flot<span>nav</span></a>
+      <nav class="links">
+        <a href="#avantaje">Avantaje</a>
+        <a href="#demo">Selecție &amp; Drepturi Navă</a>
+        <a href="#contact">Solicită Acces</a>
+      </nav>
+      <a href="#contact" class="btn-red">Intră în platformă</a>
     </div>
-    <svg class="wave" viewBox="0 0 1440 54" preserveAspectRatio="none" aria-hidden="true">
-      <path fill="#f3f7f7" d="M0,30 C180,52 320,8 520,24 C760,44 900,10 1120,28 C1280,40 1360,24 1440,32 L1440,54 L0,54 Z"></path>
+  </header>
+
+  <section class="hero">
+    <svg class="buoy-left" viewBox="0 0 60 90" fill="none">
+      <circle cx="30" cy="10" r="5" fill="#f42b45"/>
+      <rect x="27" y="15" width="6" height="16" fill="#ffffff"/>
+      <path d="M18 31H42L48 62H12L18 31Z" fill="#d91e36"/>
+      <path d="M15 46H45L47 54H13L15 46Z" fill="#ffffff"/>
+      <path d="M8 65C18 60 28 70 38 65C45 62 50 64 54 66" stroke="#60a5fa" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+
+    <svg class="buoy-right" viewBox="0 0 60 90" fill="none">
+      <circle cx="30" cy="10" r="5" fill="#60a5fa"/>
+      <rect x="27" y="15" width="6" height="16" fill="#ffffff"/>
+      <polygon points="30,28 46,62 14,62" fill="#1d5ed6"/>
+      <path d="M8 65C18 60 28 70 38 65C45 62 50 64 54 66" stroke="#60a5fa" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+
+    <div class="container hero-inner">
+      <div class="pill"><span class="pill-dot"></span>Management naval &amp; fluvial • Dunărea la Galați &amp; Mare</div>
+      <h1>Administrează o navă sau o întreagă flotă, <span>fără complicații.</span></h1>
+      <p>Platformă modernă pentru operarea navelor. Fiecare utilizator își selectează nava alocată și are acces strict la datele la care i-ai acordat drepturi — fără a vedea alte nave din flotă.</p>
+      <div class="actions">
+        <a href="#demo" class="btn-red">Testează selecția navei</a>
+        <a href="#contact" class="btn-outline">Solicită cont pentru flota ta</a>
+      </div>
+      <div class="location-note">📍 Dunărea la Galați • Balizaj fluvial &amp; control navigație</div>
+    </div>
+
+    <svg class="waves" viewBox="0 0 1440 50" preserveAspectRatio="none">
+      <path fill="#f4f7fc" d="M0,25L80,30C160,35,320,45,480,40C640,35,800,15,960,14C1120,13,1280,28,1360,35L1440,42L1440,50L0,50Z"></path>
     </svg>
   </section>
 
-  <section id="platforma">
-    <div class="wrap">
+  <section id="avantaje" class="section">
+    <div class="container">
       <div class="section-head">
-        <div class="eyebrow">Platformă</div>
-        <h2>Construită pentru dană, marș și birou</h2>
-        <p>Aceleași reguli pe care le folosește simulatorul Navei Camelia: fiecare om vede numai navele pentru care i s-a dat drept.</p>
+        <span class="kicker">Simplitate &amp; Control</span>
+        <h2>Construit pentru realitatea de la bord și birou</h2>
+        <p>Totul este organizat clar pe fiecare navă, fără meniuri inutile.</p>
       </div>
-      <div class="cards">
-        <article class="card">
+      <div class="grid-3">
+        <div class="card">
           <div class="num">01</div>
-          <h3>O navă sau toată flota</h3>
-          <p>Pornești cu Nava Camelia și adaugi împingătoare, barje sau remorchere fără să amesteci jurnalele.</p>
-        </article>
-        <article class="card">
-          <div class="num hot">02</div>
-          <h3>Drepturi pe fiecare navă</h3>
-          <p>Comandantul Cameliei nu deschide dosarul altei nave. Administratorul vede flota și consola navei alese.</p>
-        </article>
-        <article class="card">
+          <h3>O navă sau o flotă completă</h3>
+          <p>Începi cu o singură navă și extinzi oricând la zeci de împingătoare, barje sau remorchere, în același panou intuitiv.</p>
+        </div>
+        <div class="card">
+          <div class="num red">02</div>
+          <h3>Izolare strictă pe fiecare navă</h3>
+          <p>Tu decizi cine ce vede. Un utilizator primește drepturi doar pe nava lui și nu poate vizualiza alte nave din flotă.</p>
+        </div>
+        <div class="card">
           <div class="num">03</div>
-          <h3>Poziție, marfă, combustibil</h3>
-          <p>Kilometrul fluvial, pescajul, încărcătura și jurnalul rămân legate de navă, pe telefon sau pe laptop.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="drepturi">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="eyebrow">Drepturi</div>
-        <h2>Două conturi, două vederi</h2>
-        <p>Schimbă rolul în simulator și verifică ce rămâne vizibil.</p>
-      </div>
-      <div class="split">
-        <article class="panel admin">
-          <h3>Administrator de flotă</h3>
-          <p>Contul tău de companie, la sediul din Galați.</p>
-          <ul>
-            <li>Vede Nava Camelia, barja cuplată, Dunărea 2 și remorcherul Prut.</li>
-            <li>Deschide dosarul fiecărei nave.</li>
-            <li>Conduce simulatorul complet al Navei Camelia.</li>
-          </ul>
-        </article>
-        <article class="panel cmd">
-          <h3>Comandant Nava Camelia</h3>
-          <p>Cont de bord, limitat la nava alocată.</p>
-          <ul>
-            <li>Consola și jurnalul Navei Camelia sunt disponibile.</li>
-            <li>Celelalte nave apar blocate.</li>
-            <li>O încercare de deschidere este refuzată, fără date.</li>
-          </ul>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="sim" id="simulator">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="eyebrow">Simulator</div>
-        <h2>Nava Camelia pe sectorul Galați</h2>
-        <p>Alege rolul, pornește marșul și trimite nava către o dană. Deplasarea și consumul sunt accelerate ca să vezi efectul imediat. Datele nu părăsesc browserul.</p>
-      </div>
-      <div class="console">
-        <div class="console-top">
-          <div class="role" role="group" aria-label="Rol în demonstrație">
-            <button type="button" id="role-admin" aria-pressed="true">Administrator flotă</button>
-            <button type="button" id="role-cmd" aria-pressed="false">Comandant Camelia</button>
-          </div>
-          <div class="clock" id="clock" aria-live="off"></div>
+          <h3>Operare rapidă de oriunde</h3>
+          <p>Interfață optimizată pentru telefon, tabletă sau laptop, direct din timonerie sau de la sediul companiei.</p>
         </div>
-        <div class="fleet" id="fleet"></div>
-        <p class="toast" id="toast" role="status"></p>
-        <div class="layout">
+      </div>
+    </div>
+  </section>
+
+  <section id="demo" class="sim-section">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Demonstrație Interactivă</span>
+        <h2>Selectarea navei și controlul drepturilor</h2>
+        <p>Apasă pe butoanele de mai jos pentru a vedea diferența dintre contul tău de Administrator și contul unui utilizator cu drepturi pe o singură navă.</p>
+      </div>
+      <div class="role-switch">
+        <button id="btnAdmin" class="role-btn active-admin" onclick="setRole('admin')">⚓ Cont Administrator (Tu — vezi toate navele)</button>
+        <button id="btnOp" class="role-btn" onclick="setRole('operator')">🔒 Cont Operator (Drept doar pe „Nava Camelia”)</button>
+      </div>
+      <div class="sim-box">
+        <div class="sim-top">
           <div>
-            <div class="map" id="map" aria-hidden="true">
-              <div class="axis"></div>
-              <div class="map-flag" id="port-pin">Port Galați</div>
-              <div class="map-flag" id="target-pin">Țintă</div>
-              <div class="map-ship" id="ship-pin">🚢</div>
-              <div class="buoy red" style="left:22%"></div>
-              <div class="buoy green" style="left:40%"></div>
-              <div class="buoy red" style="left:63%"></div>
-              <div class="buoy green" style="left:80%"></div>
-            </div>
-            <div class="banner" id="banner">Nava Camelia este la dană în Portul Galați.</div>
+            <p class="sim-label">1. Selectează nava disponibilă contului tău:</p>
+            <div class="ship-list" id="shipButtons"></div>
           </div>
-          <div class="controls">
-            <div class="box" id="live-box">
-              <h3 id="console-title">Consolă · Nava Camelia</h3>
-              <div class="status-row" role="group" aria-label="Stare navă">
-                <button type="button" data-status="dana" aria-pressed="true">La dană</button>
-                <button type="button" data-status="mars">În marș</button>
-                <button type="button" data-status="manevra">Manevră</button>
-                <button type="button" data-status="ancora">Ancorată</button>
-                <button type="button" data-status="alarma" class="alarm">Alarmă</button>
-              </div>
-              <div class="field" style="margin-top:12px">
-                <label for="speed">Viteză de croazieră: <span id="speed-label">0</span> km/h</label>
-                <input id="speed" type="range" min="4" max="16" step="1" value="11">
-              </div>
-              <div class="dest-row" id="destinations" aria-label="Destinații"></div>
-              <div class="metrics" id="metrics"></div>
-              <div class="fuel" aria-label="Combustibil"><b id="fuel-bar"></b></div>
-              <div class="row" style="margin-top:10px">
-                <button class="mini" type="button" id="cargo-add">+60 t marfă</button>
-                <button class="mini" type="button" id="cargo-sub">−60 t marfă</button>
-                <button class="mini" type="button" id="bunker">Alimentează</button>
-                <button class="mini" type="button" id="reset">Resetează</button>
-              </div>
-            </div>
-            <div class="box hidden" id="dossier"></div>
-            <div class="box">
-              <h3>Jurnal de bord</h3>
-              <form class="journal" id="log-form">
-                <input id="log-input" type="text" maxlength="140" placeholder="Notă nouă pentru Camelia" aria-label="Notă de jurnal">
-                <button class="btn btn-teal" type="submit">Adaugă</button>
-              </form>
-              <ul class="log" id="log"></ul>
-            </div>
+          <span id="accessBadge" class="status-badge badge-admin">Acces complet: 3 nave vizibile</span>
+        </div>
+        <div class="sim-details">
+          <div class="detail-card">
+            <div class="detail-title">Navă activă selectată</div>
+            <div class="detail-value" id="selectedShipName">Nava Camelia</div>
+            <div class="detail-sub">● Status: Operațională pe Dunăre</div>
+          </div>
+          <div class="detail-card">
+            <div class="detail-title">Documente &amp; Registru</div>
+            <div class="detail-value">100% În termen</div>
+            <div class="detail-sub">Certificate ANR și inspecții valide</div>
+          </div>
+          <div class="detail-card">
+            <div class="detail-title">Vizibilitate flotă</div>
+            <div class="detail-value" id="permTitle">Administrator Flotă</div>
+            <div class="detail-sub" id="permDesc">Poți acorda sau retrage drepturi pe nave</div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="contact">
-    <div class="wrap contact-grid">
-      <div>
-        <div class="eyebrow">Acces</div>
-        <h2>Solicită un cont Flotnav</h2>
-        <p>Spune-ne compania și câte nave vrei în platformă. Cererea rămâne salvată în acest browser, ca demonstrație, fără server.</p>
+  <section id="contact" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Începe Acum</span>
+        <h2>Configurează-ți flota pe Flotnav</h2>
+        <p>Lasă-ne datele tale și pregătim structura de conturi și permisiuni pentru navele tale.</p>
       </div>
-      <form id="access-form" novalidate>
-        <div id="form-ok" class="ok hidden"></div>
-        <div class="field">
-          <label for="nume">Nume</label>
-          <input id="nume" name="nume" autocomplete="name" required>
-          <div class="err" id="err-nume"></div>
+      <form class="form-card" onsubmit="event.preventDefault(); alert('Mulțumim! Cererea ta a fost înregistrată.');">
+        <div class="form-group">
+          <label>Nume / Companie Armator</label>
+          <input type="text" required placeholder="Ex: Navigație Dunăreană SRL">
         </div>
-        <div class="field">
-          <label for="companie">Companie</label>
-          <input id="companie" name="companie" autocomplete="organization" required>
-          <div class="err" id="err-companie"></div>
+        <div class="form-group">
+          <label>Email sau Telefon</label>
+          <input type="text" required placeholder="nume@companie.ro / 07xx xxx xxx">
         </div>
-        <div class="field">
-          <label for="email">Email</label>
-          <input id="email" name="email" type="email" autocomplete="email" required>
-          <div class="err" id="err-email"></div>
-        </div>
-        <div class="field">
-          <label for="telefon">Telefon</label>
-          <input id="telefon" name="telefon" type="tel" autocomplete="tel" placeholder="07xx xxx xxx">
-          <div class="err" id="err-telefon"></div>
-        </div>
-        <div class="field">
-          <label for="nave">Nave de introdus</label>
-          <select id="nave" name="nave">
-            <option>Doar Nava Camelia</option>
-            <option>2–5 nave</option>
-            <option>6–20 nave</option>
-            <option>Peste 20 de nave</option>
+        <div class="form-group">
+          <label>Număr de nave</label>
+          <select>
+            <option>1 navă</option>
+            <option>2 - 5 nave</option>
+            <option>6 - 15 nave</option>
+            <option>Peste 15 nave</option>
           </select>
         </div>
-        <div class="field">
-          <label for="mesaj">Mesaj</label>
-          <textarea id="mesaj" name="mesaj" rows="3" placeholder="Port de operare, tip de convoi, ce vrei să urmărești"></textarea>
-        </div>
-        <button class="btn btn-red" type="submit">Trimite cererea</button>
-        <div class="saved" id="saved"></div>
+        <button type="submit" class="btn-red btn-full">Solicită activarea contului</button>
       </form>
     </div>
   </section>
-</main>
-<footer>
-  <strong>flotnav.ro</strong> · Management naval și fluvial · Galați, Dunăre km 150
-</footer>
 
-<script>
-const KM_MIN = 142;
-const KM_MAX = 168;
-const PORT_KM = 150.2;
-const TIME_SCALE = 40;
-const SHIPS = [
-  { id: "camelia", name: "Nava Camelia", type: "Împingător fluvial", note: "Consolă interactivă" },
-  { id: "galati14", name: "Barjă Galați 14", type: "Barjă cuplată", note: "Urmează kilometrul Cameliei" },
-  { id: "dunarea2", name: "Împingător Dunărea 2", type: "Împingător", km: 166.4, status: "La dană Brăila", cargo: "Fără marfă", fuel: 64 },
-  { id: "prut", name: "Remorcher Prut", type: "Remorcher portuar", km: 151.1, status: "Manevră în port", cargo: "Asistență", fuel: 41 }
-];
-const DESTINATIONS = [
-  { id: "port", name: "Port Galați, Dana 4", km: 150.2 },
-  { id: "santier", name: "Șantier naval", km: 151.8 },
-  { id: "terminal", name: "Terminal cereale", km: 149.0 },
-  { id: "smardan", name: "Rada Smârdan", km: 146.5 }
-];
-const STATUS_LABEL = {
-  dana: "La dană",
-  mars: "În marș",
-  manevra: "În manevră",
-  ancora: "Ancorată",
-  alarma: "Alarmă"
-};
+  <footer>
+    <div class="container">© 2026 <strong>Flotnav.ro</strong> — Platformă de management naval și fluvial • Galați, România</div>
+  </footer>
 
-const state = {
-  role: "admin",
-  selected: "camelia",
-  status: "dana",
-  cruise: 11,
-  km: 150.4,
-  fuel: 76,
-  cargo: 840,
-  target: null,
-  patrolDir: -1,
-  log: []
-};
-
-function esc(value) {
-  return String(value).replace(/[&<>"']/g, (char) => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-  }[char]));
-}
-
-const $ = (id) => document.getElementById(id);
-
-function draft() {
-  return 1.35 + (state.cargo / 1800) * 1.45;
-}
-function speedNow() {
-  if (state.status === "mars") return state.cruise;
-  if (state.status === "manevra") return Math.min(state.cruise, 4);
-  return 0;
-}
-function fmtKm(value) {
-  return value.toFixed(1).replace(".", ",");
-}
-function nowLabel(date) {
-  return date.toLocaleTimeString("ro-RO", { hour: "2-digit", minute: "2-digit" });
-}
-function addLog(text, when = new Date()) {
-  state.log.unshift({ when, text });
-  state.log = state.log.slice(0, 12);
-  renderLog();
-}
-function canOpen(id) {
-  return state.role === "admin" || id === "camelia";
-}
-function place(el, km) {
-  const ratio = (KM_MAX - km) / (KM_MAX - KM_MIN);
-  el.style.left = (8 + ratio * 84) + "%";
-}
-
-function renderFleet() {
-  $("fleet").innerHTML = SHIPS.map((ship) => {
-    const open = canOpen(ship.id);
-    const on = state.selected === ship.id ? " on" : "";
-    const locked = open ? "" : " locked";
-    const detail = ship.id === "camelia" || ship.id === "galati14"
-      ? "km " + fmtKm(state.km)
-      : "km " + fmtKm(ship.km);
-    return '<button type="button" class="ship-card' + on + locked + '" data-ship="' + ship.id + '"><strong>' +
-      (open ? "" : "Blocat · ") + ship.name + '</strong><small>' + ship.type + " · " + (open ? detail : "fără drept de acces") + "</small></button>";
-  }).join("");
-}
-
-function renderStatus() {
-  document.querySelectorAll("[data-status]").forEach((button) => {
-    button.setAttribute("aria-pressed", button.dataset.status === state.status ? "true" : "false");
-  });
-  $("speed").value = String(state.cruise);
-  $("speed-label").textContent = String(speedNow());
-  $("speed").disabled = state.status === "dana" || state.status === "ancora" || state.status === "alarma";
-}
-
-function renderMetrics() {
-  const moving = speedNow();
-  const rows = [
-    ["Kilometru", fmtKm(state.km)],
-    ["Viteză", moving.toFixed(0) + " km/h"],
-    ["Pescaj", draft().toFixed(2).replace(".", ",") + " m"],
-    ["Marfă", state.cargo + " t grâu"],
-    ["Combustibil", Math.round(state.fuel) + "%"],
-    ["Echipaj", "5 oameni"]
-  ];
-  $("metrics").innerHTML = rows.map(([label, value]) =>
-    '<div class="metric"><span>' + label + '</span><strong>' + value + '</strong></div>').join("");
-  $("fuel-bar").style.width = Math.max(0, Math.min(100, state.fuel)) + "%";
-}
-
-function renderMap() {
-  place($("ship-pin"), state.km);
-  place($("port-pin"), PORT_KM);
-  const flag = $("target-pin");
-  if (state.target) {
-    flag.classList.remove("hidden");
-    flag.textContent = state.target.name;
-    place(flag, state.target.km);
-  } else {
-    flag.classList.add("hidden");
-  }
-  for (const km of [146, 150, 154, 158, 164]) {
-    let tick = document.querySelector('.tick[data-km="' + km + '"]');
-    if (!tick) {
-      tick = document.createElement("div");
-      tick.className = "tick";
-      tick.dataset.km = String(km);
-      tick.textContent = "km " + km;
-      $("map").appendChild(tick);
-      place(tick, km);
-    }
-  }
-}
-
-function renderBanner() {
-  const banner = $("banner");
-  let text = "Nava Camelia este " + STATUS_LABEL[state.status].toLowerCase() + ", la km " + fmtKm(state.km) + " pe Dunăre.";
-  if (state.target && speedNow() > 0) {
-    const dir = state.target.km < state.km ? "aval" : "amonte";
-    text = "Camelia merge " + dir + " către " + state.target.name + " (km " + fmtKm(state.target.km) + ").";
-  } else if (speedNow() > 0) {
-    text = "Camelia patrulează sectorul Galați, la km " + fmtKm(state.km) + ".";
-  }
-  banner.classList.toggle("warn", state.status === "alarma" || state.fuel < 15);
-  if (state.fuel < 15 && state.status !== "alarma") text += " Combustibil scăzut.";
-  if (state.status === "alarma") text = "Alarmă activă pe Nava Camelia. Marșul este oprit până la resetarea alarmei.";
-  banner.textContent = text;
-}
-
-function renderDossier() {
-  const live = $("live-box");
-  const dossier = $("dossier");
-  const ship = SHIPS.find((item) => item.id === state.selected);
-  if (state.selected === "camelia") {
-    live.classList.remove("hidden");
-    dossier.classList.add("hidden");
-    $("console-title").textContent = "Consolă · Nava Camelia";
-    return;
-  }
-  live.classList.add("hidden");
-  dossier.classList.remove("hidden");
-  const km = ship.id === "galati14" ? state.km : ship.km;
-  const status = ship.id === "galati14" ? "Cuplată la Camelia · " + STATUS_LABEL[state.status] : ship.status;
-  dossier.innerHTML = "<h3>" + ship.name + "</h3><p>" + ship.type + " · " + ship.note + "</p>" +
-    '<div class="metrics"><div class="metric"><span>Stare</span><strong>' + status + '</strong></div>' +
-    '<div class="metric"><span>Kilometru</span><strong>' + fmtKm(km) + '</strong></div>' +
-    '<div class="metric"><span>Combustibil</span><strong>' + (ship.fuel || Math.round(state.fuel)) + "%</strong></div></div>" +
-    "<p>Consola de comandă rămâne la Nava Camelia. Alege cardul ei ca să continui marșul.</p>";
-}
-
-function renderDestinations() {
-  $("destinations").innerHTML = DESTINATIONS.map((dest) =>
-    '<button type="button" data-dest="' + dest.id + '" aria-pressed="' + (state.target && state.target.id === dest.id ? "true" : "false") + '">' + dest.name + "</button>"
-  ).join("");
-}
-
-function renderLog() {
-  $("log").innerHTML = state.log.map((entry) =>
-    "<li><time>" + nowLabel(entry.when) + "</time>" + esc(entry.text) + "</li>").join("");
-}
-
-function render() {
-  $("role-admin").setAttribute("aria-pressed", state.role === "admin" ? "true" : "false");
-  $("role-cmd").setAttribute("aria-pressed", state.role === "cmd" ? "true" : "false");
-  if (!canOpen(state.selected)) state.selected = "camelia";
-  renderFleet();
-  renderStatus();
-  renderMetrics();
-  renderMap();
-  renderBanner();
-  renderDossier();
-  renderDestinations();
-  renderLog();
-}
-
-function setStatus(next) {
-  state.status = next;
-  if (next !== "mars" && next !== "manevra") state.target = null;
-  const verb = {
-    dana: "A acostat la dană.",
-    mars: "A intrat în marș.",
-    manevra: "A început manevra.",
-    ancora: "A ancorat.",
-    alarma: "A declanșat alarma. Propulsia este oprită."
-  };
-  addLog("Camelia: " + verb[next]);
-  render();
-}
-
-function setTarget(id) {
-  const dest = DESTINATIONS.find((item) => item.id === id);
-  if (state.target && state.target.id === id) {
-    state.target = null;
-    addLog("Camelia: destinația a fost anulată.");
-    render();
-    return;
-  }
-  state.target = dest;
-  state.status = "mars";
-  addLog("Camelia: ordin de marș către " + dest.name + ".");
-  render();
-}
-
-function updateFleetKm() {
-  document.querySelectorAll("[data-ship]").forEach((card) => {
-    const id = card.dataset.ship;
-    if ((id === "camelia" || id === "galati14") && canOpen(id)) {
-      const ship = SHIPS.find((item) => item.id === id);
-      card.querySelector("small").textContent = ship.type + " · km " + fmtKm(state.km);
-    }
-  });
-}
-
-function tick(timestamp) {
-  if (!tick.last) tick.last = timestamp;
-  const dt = Math.min(1000, timestamp - tick.last);
-  tick.last = timestamp;
-  const speed = speedNow();
-  if (speed > 0 && state.fuel > 0) {
-    const step = Math.abs(speed * (dt / 3600000) * TIME_SCALE);
-    if (state.target) {
-      const sign = Math.sign(state.target.km - state.km);
-      state.km += sign * Math.min(Math.abs(state.target.km - state.km), step);
-      if (Math.abs(state.km - state.target.km) < 0.05) {
-        const name = state.target.name;
-        state.km = state.target.km;
-        state.target = null;
-        state.status = "dana";
-        addLog("Camelia: sosire la " + name + ".");
-        render();
-      }
-    } else {
-      if (state.km <= 145) state.patrolDir = 1;
-      if (state.km >= 162) state.patrolDir = -1;
-      state.km = Math.max(KM_MIN, Math.min(KM_MAX, state.km + state.patrolDir * step));
-    }
-    state.fuel = Math.max(0, state.fuel - speed * (dt / 1000) * 0.045);
-    if (state.fuel <= 8 && state.status !== "alarma") {
-      state.status = "alarma";
-      state.target = null;
-      addLog("Camelia: combustibil critic. Alarma a oprit marșul.");
-      render();
-    }
-    renderMetrics();
-    renderMap();
-    renderBanner();
-    renderStatus();
-    updateFleetKm();
-    if (state.selected === "galati14") renderDossier();
-  }
-  requestAnimationFrame(tick);
-}
-
-function selectShip(id) {
-  if (!canOpen(id)) {
-    $("toast").textContent = "Acces refuzat. Comandantul Navei Camelia nu poate deschide alte nave.";
-    return;
-  }
-  state.selected = id;
-  $("toast").textContent = id === "camelia" ? "" : "Dosar deschis doar pentru citire. Comanda rămâne pe Nava Camelia.";
-  render();
-}
-
-function boot() {
-  const past = new Date();
-  state.log = [
-    { when: new Date(past.getTime() - 15 * 60000), text: "Camelia: încărcare 840 t grâu la terminal." },
-    { when: new Date(past.getTime() - 40 * 60000), text: "Camelia: acostare la Dana 4, Port Galați." }
-  ];
-  $("role-admin").addEventListener("click", () => { state.role = "admin"; $("toast").textContent = ""; render(); });
-  $("role-cmd").addEventListener("click", () => {
-    state.role = "cmd";
-    state.selected = "camelia";
-    $("toast").textContent = "Ești comandantul Navei Camelia. Restul flotei este blocat.";
-    render();
-  });
-  $("fleet").addEventListener("click", (event) => {
-    const card = event.target.closest("[data-ship]");
-    if (card) selectShip(card.dataset.ship);
-  });
-  document.querySelector(".status-row").addEventListener("click", (event) => {
-    const button = event.target.closest("[data-status]");
-    if (button) setStatus(button.dataset.status);
-  });
-  $("destinations").addEventListener("click", (event) => {
-    const button = event.target.closest("[data-dest]");
-    if (button) setTarget(button.dataset.dest);
-  });
-  $("speed").addEventListener("input", () => {
-    state.cruise = Number($("speed").value);
-    $("speed-label").textContent = String(speedNow());
-    renderMetrics();
-  });
-  $("cargo-add").addEventListener("click", () => {
-    state.cargo = Math.min(1800, state.cargo + 60);
-    addLog("Camelia: încărcare +" + 60 + " t. Total " + state.cargo + " t.");
-    render();
-  });
-  $("cargo-sub").addEventListener("click", () => {
-    state.cargo = Math.max(0, state.cargo - 60);
-    addLog("Camelia: descărcare. Rămân " + state.cargo + " t.");
-    render();
-  });
-  $("bunker").addEventListener("click", () => {
-    state.fuel = 100;
-    if (state.status === "alarma") state.status = "ancora";
-    addLog("Camelia: alimentare combustibil, tanc plin.");
-    render();
-  });
-  $("reset").addEventListener("click", () => {
-    state.status = "dana";
-    state.cruise = 11;
-    state.km = 150.4;
-    state.fuel = 76;
-    state.cargo = 840;
-    state.target = null;
-    state.selected = "camelia";
-    $("toast").textContent = "Simulatorul Navei Camelia a revenit la Dana 4.";
-    addLog("Camelia: simulator resetat la Port Galați.");
-    render();
-  });
-  $("log-form").addEventListener("submit", (event) => {
-    event.preventDefault();
-    const text = $("log-input").value.trim();
-    if (!text) return;
-    addLog("Camelia: " + text);
-    $("log-input").value = "";
-  });
-  document.querySelector(".nav-toggle").addEventListener("click", () => {
-    const menu = $("meniu");
-    const open = menu.classList.toggle("open");
-    document.querySelector(".nav-toggle").setAttribute("aria-expanded", open ? "true" : "false");
-  });
-  $("meniu").addEventListener("click", (event) => {
-    if (event.target.closest("a")) {
-      $("meniu").classList.remove("open");
-      document.querySelector(".nav-toggle").setAttribute("aria-expanded", "false");
-    }
-  });
-  const paintClock = () => {
-    $("clock").textContent = new Date().toLocaleString("ro-RO", { hour: "2-digit", minute: "2-digit", second: "2-digit", timeZone: "Europe/Bucharest" }) + " · Galați";
-  };
-  paintClock();
-  setInterval(paintClock, 1000);
-  render();
-  requestAnimationFrame(tick);
-}
-
-const STORE = "flotnav-cereri";
-function readRequests() {
-  try { return JSON.parse(localStorage.getItem(STORE) || "[]"); }
-  catch (error) { return []; }
-}
-function writeRequests(items) {
-  localStorage.setItem(STORE, JSON.stringify(items));
-}
-function renderRequests() {
-  const items = readRequests();
-  $("saved").innerHTML = items.length ? "<h3>Cereri salvate în acest browser</h3>" + items.map((item) =>
-    "<article><strong>" + esc(item.companie) + "</strong> · " + esc(item.nume) + "<br>" + esc(item.email) + " · " + esc(item.nave) + "</article>").join("") : "";
-}
-function setupForm() {
-  const fields = {
-    nume: (value) => value.trim().length >= 3 ? "" : "Scrie numele complet.",
-    companie: (value) => value.trim().length >= 2 ? "" : "Scrie numele companiei.",
-    email: (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim()) ? "" : "Emailul nu este valid.",
-    telefon: (value) => {
-      const digits = value.replace(/[^\d+]/g, "");
-      if (!digits) return "";
-      return /^(\+40\d{9}|0\d{9})$/.test(digits) ? "" : "Telefonul trebuie să aibă format românesc, de exemplu 0722000000.";
-    }
-  };
-  $("access-form").addEventListener("submit", (event) => {
-    event.preventDefault();
-    let valid = true;
-    const data = {};
-    Object.entries(fields).forEach(([id, check]) => {
-      const input = $(id);
-      const message = check(input.value);
-      $("err-" + id).textContent = message;
-      input.setAttribute("aria-invalid", message ? "true" : "false");
-      if (message) valid = false;
-      data[id] = input.value.trim();
-    });
-    if (!valid) return;
-    data.nave = $("nave").value;
-    data.mesaj = $("mesaj").value.trim();
-    const items = readRequests();
-    items.unshift(data);
-    writeRequests(items.slice(0, 8));
-    $("form-ok").classList.remove("hidden");
-    $("form-ok").textContent = "Cererea pentru " + data.companie + " este salvată în acest browser. Un cont real se deschide după confirmarea flotnav.ro.";
-    event.currentTarget.reset();
-    renderRequests();
-  });
-  renderRequests();
-}
-
-boot();
-setupForm();
-</script>
+  <script src="app.js"></script>
 </body>
 </html>

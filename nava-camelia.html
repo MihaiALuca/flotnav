@@ -1,1 +1,83 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nava Camelia — Panou Administrare | Flotnav.ro</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .ship-hero {
+      background-image:
+        linear-gradient(180deg, rgba(6, 25, 61, 0.45) 0%, rgba(13, 59, 142, 0.35) 55%, rgba(6, 25, 61, 0.90) 100%),
+        url("nava-camelia.jpg");
+      min-height: 520px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <a href="index.html" class="logo"><span class="badge">⚓<span class="dot"></span></span>Flot<span>nav</span></a>
+      <nav class="links">
+        <a href="#documente">Documente ANR</a>
+        <a href="#echipaj">Echipaj &amp; Jurnal</a>
+        <a href="#mentenanta">Mentenanță</a>
+      </nav>
+      <a href="index.html" class="btn-outline">← Înapoi la Flotă</a>
+    </div>
+  </header>
+
+  <section class="hero ship-hero">
+    <div class="container hero-inner">
+      <div class="pill"><span class="pill-dot"></span>Unitate Navală Activă • Acces Autorizat</div>
+      <h1>Nava <span>Camelia</span></h1>
+      <p>Panou dedicat de administrare, documente de bord, echipaj și operare fluvială pe Dunăre.</p>
+      <div class="actions">
+        <a href="#documente" class="btn-red">Vezi Documente &amp; Registru</a>
+        <a href="index.html" class="btn-outline">Schimbă Nava</a>
+      </div>
+    </div>
+
+    <svg class="waves" viewBox="0 0 1440 50" preserveAspectRatio="none">
+      <path fill="#f4f7fc" d="M0,25L80,30C160,35,320,45,480,40C640,35,800,15,960,14C1120,13,1280,28,1360,35L1440,42L1440,50L0,50Z"></path>
+    </svg>
+  </section>
+
+  <section id="documente" class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="kicker">Fișa Navei</span>
+        <h2>Administrare Nava Camelia</h2>
+        <p>Doar utilizatorii cărora le-ai acordat drepturi pe Nava Camelia pot vizualiza și actualiza aceste date.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="card">
+          <div class="num">01</div>
+          <h3>Documente &amp; Certificate</h3>
+          <p>Atestat de bord, inspecții tehnice ANR, asigurări și termene de valabilitate cu alerte automate înainte de expirare.</p>
+        </div>
+
+        <div class="card" id="echipaj">
+          <div class="num red">02</div>
+          <h3>Echipaj &amp; Jurnal de Bord</h3>
+          <p>Evidența personalului îmbarcat, brevete, ore de marș și rapoarte zilnice de operare pe sectorul dunărean.</p>
+        </div>
+
+        <div class="card" id="mentenanta">
+          <div class="num">03</div>
+          <h3>Consumuri &amp; Revizii</h3>
+          <p>Monitorizare combustibil, uleiuri, revizii motoare și intervenții tehnice programate pentru Nava Camelia.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">© 2026 <strong>Flotnav.ro</strong> — Fișă Navă: Nava Camelia • Galați, România</div>
+  </footer>
+
+</body>
+</html>
 

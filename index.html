@@ -1,169 +1,120 @@
 <!DOCTYPE html>
 <html lang="ro">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Flotnav — Administrare Simplă pentru Nave și Flote | Dunărea &amp; Mare</title>
-    <link rel="preconnect" href="https://googleapis.com">
-    <link rel="preconnect" href="https://gstatic.com" crossorigin>
-    <link href="https://googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --navy-dark: #05161e;
-            --navy-mid: #0a2431;
-            --teal-accent: #14b8a6;
-            --teal-light: #5eead4;
-            --red-buoy: #e11d48;
-            --red-buoy-hover: #f43f5e;
-            --bg-light: #f2f7f7;
-            --text-dark: #061822;
-            --text-muted: #475569;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        html { scroll-behavior: smooth; font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif; }
-        body { background-color: var(--bg-light); color: var(--text-dark); line-height: 1.6; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flotnav — Administrare Nave și Flote | Dunărea la Galați</title>
+<style>
+:root{--navy:#05161e;--navy2:#0a2431;--teal:#14b8a6;--teal2:#5eead4;--red:#e11d48;--red2:#f43f5e;--bg:#f2f7f7;--text:#061822;--muted:#475569}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{background:var(--bg);color:var(--text);line-height:1.6}
+header{background:rgba(5,22,30,.95);position:sticky;top:0;z-index:100;border-bottom:1px solid rgba(20,184,166,.3)}
+.c{max-width:1120px;margin:0 auto;padding:0 24px}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-size:24px;font-weight:800}
+.badge{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#14b8a6,#0f766e);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;position:relative}
+.dot{position:absolute;top:-3px;right:-3px;width:11px;height:11px;border-radius:50%;background:var(--red);border:2px solid var(--navy)}
+.logo span{color:var(--teal2)}
+.links{display:flex;gap:28px}
+.links a{color:#cbd5e1;text-decoration:none;font-size:14px;font-weight:600}
+.links a:hover{color:var(--teal2)}
+.btn-r{background:var(--red);color:#fff;padding:11px 22px;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px;border:none;cursor:pointer;display:inline-block;box-shadow:0 6px 20px rgba(225,29,72,.35)}
+.btn-r:hover{background:var(--red2)}
+.hero{position:relative;min-height:580px;display:flex;align-items:center;color:#fff;background-color:var(--navy);background-image:linear-gradient(135deg,rgba(5,22,30,.88) 0%,rgba(8,38,48,.76) 55%,rgba(5,22,30,.88) 100%),url('https://wikimedia.org');background-size:cover;background-position:center;border-bottom:4px solid var(--red);padding:85px 0}
+.hero-in{max-width:780px;margin:0 auto;text-align:center}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(13,148,136,.25);border:1px solid rgba(94,234,212,.4);color:var(--teal2);padding:7px 16px;border-radius:999px;font-size:13px;font-weight:600;margin-bottom:20px}
+.pdot{width:8px;height:8px;border-radius:50%;background:var(--red)}
+.hero h1{font-size:clamp(32px,5vw,54px);font-weight:800;line-height:1.15;margin-bottom:18px}
+.hero h1 span{color:var(--teal2)}
+.hero p{font-size:18px;color:#e2e8f0;max-width:650px;margin:0 auto 32px}
+.acts{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn-o{background:rgba(10,36,49,.88);color:var(--teal2);padding:13px 26px;border-radius:10px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid rgba(94,234,212,.45)}
+.btn-o:hover{background:rgba(20,184,166,.2)}
+.loc{margin-top:34px;font-size:12px;color:rgba(203,213,225,.8)}
+.sec{padding:80px 0}
+.head{text-align:center;max-width:640px;margin:0 auto 50px}
+.kick{color:var(--red);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1.5px}
+.head h2{font-size:32px;font-weight:800;margin-top:8px}
+.head p{color:var(--muted);margin-top:10px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.card{background:#fff;padding:32px;border-radius:16px;border:1px solid rgba(15,118,110,.15);box-shadow:0 8px 24px rgba(5,22,30,.04)}
+.num{width:44px;height:44px;border-radius:10px;background:var(--navy2);color:var(--teal2);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;margin-bottom:18px}
+.num.r{background:var(--red);color:#fff}
+.card h3{font-size:20px;font-weight:700;margin-bottom:8px}
+.card p{color:var(--muted);font-size:15px}
+.sim{background:var(--navy);color:#fff;padding:80px 0;border-top:1px solid rgba(20,184,166,.25);border-bottom:1px solid rgba(20,184,166,.25)}
+.sim .head h2{color:#fff}
+.sim .head p{color:#94a3b8}
+.rsw{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:30px}
+.rbtn{padding:12px 20px;border-radius:10px;font-size:14px;font-weight:700;border:1px solid rgba(20,184,166,.35);background:var(--navy2);color:#cbd5e1;cursor:pointer}
+.rbtn.aa{background:var(--teal);color:var(--navy);border-color:var(--teal)}
+.rbtn.ao{background:var(--red);color:#fff;border-color:var(--red)}
+.sbox{background:var(--navy2);border:1px solid rgba(20,184,166,.35);border-radius:18px;padding:30px}
+.stop{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;padding-bottom:22px;border-bottom:1px solid rgba(255,255,255,.1)}
+.slist{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.sbtn{padding:10px 16px;border-radius:10px;background:var(--navy);border:1px solid rgba(20,184,166,.35);color:#cbd5e1;font-weight:600;font-size:14px;cursor:pointer}
+.sbtn.sel{border-color:var(--teal2);background:rgba(20,184,166,.25);color:#fff}
+.st{padding:6px 14px;border-radius:999px;font-size:12px;font-weight:700}
+.ba{background:rgba(20,184,166,.2);color:var(--teal2)}
+.bo{background:rgba(225,29,72,.25);color:#fda4af}
+.sdet{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:22px}
+.dc{background:rgba(5,22,30,.75);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,.08)}
+.dl{font-size:11px;color:#94a3b8;text-transform:uppercase}
+.dv{font-size:18px;font-weight:700;color:#fff;margin-top:5px}
+.ds{font-size:13px;color:var(--teal2);margin-top:4px}
+.ds.red{color:#fda4af}
+.fcard{max-width:560px;margin:0 auto;background:#fff;padding:36px;border-radius:18px;border:1px solid rgba(15,118,110,.15)}
+.fg{margin-bottom:16px}
+.fg label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.fg input,.fg select{width:100%;padding:12px 14px;border-radius:10px;border:1px solid #cbd5e1;font-size:15px}
+footer{background:var(--navy);color:#94a3b8;text-align:center;padding:30px 24px;font-size:14px;border-top:3px solid var(--red)}
+@media(max-width:768px){.links{display:none}}
+</style>
+</head>
+<body>
+<header><div class="c nav">
+<a href="#" class="logo"><span class="badge">F<span class="dot"></span></span>Flot<span>nav</span></a>
+<nav class="links"><a href="#avantaje">Avantaje</a><a href="#demo">Selecție &amp; Drepturi Navă</a><a href="#contact">Solicită Acces</a></nav>
+<a href="#contact" class="btn-r">Intră în platformă</a>
+</div></header>
 
-        /* Navbar */
-        header {
-            background: rgba(5, 22, 30, 0.92);
-            backdrop-filter: blur(12px);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            border-bottom: 1px solid rgba(20, 184, 166, 0.25);
-        }
-        .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
-        .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 74px; }
-        .logo { display: flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; font-size: 24px; font-weight: 800; letter-spacing: -0.5px; }
-        .logo-badge {
-            width: 38px; height: 38px; border-radius: 10px;
-            background: linear-gradient(135deg, #14b8a6, #0f766e);
-            display: flex; align-items: center; justify-content: center;
-            color: #fff; font-weight: 800; position: relative;
-        }
-        .logo-dot {
-            position: absolute; top: -3px; right: -3px; width: 11px; height: 11px;
-            border-radius: 50%; background: var(--red-buoy); border: 2px solid var(--navy-dark);
-        }
-        .logo span { color: var(--teal-light); }
-        .nav-links { display: flex; gap: 32px; }
-        .nav-links a { color: #cbd5e1; text-decoration: none; font-size: 14px; font-weight: 600; transition: 0.2s; }
-        .nav-links a:hover { color: var(--teal-light); }
-        .btn-red {
-            background: var(--red-buoy); color: #fff; padding: 11px 22px; border-radius: 10px;
-            text-decoration: none; font-weight: 700; font-size: 14px; border: none; cursor: pointer;
-            transition: 0.2s; display: inline-block; box-shadow: 0 6px 20px rgba(225, 29, 72, 0.35);
-        }
-        .btn-red:hover { background: var(--red-buoy-hover); transform: translateY(-1px); }
+<section class="hero"><div class="c hero-in">
+<div class="pill"><span class="pdot"></span>Management naval &amp; fluvial • Dunărea la Galați &amp; Mare</div>
+<h1>Administrează o navă sau o întreagă flotă, <span>fără complicații.</span></h1>
+<p>Platformă modernă pentru operarea navelor. Fiecare utilizator își selectează nava alocată și are acces strict la datele la care i-ai acordat drepturi — fără a vedea alte nave din flotă.</p>
+<div class="acts"><a href="#demo" class="btn-r">Testează selecția navei</a><a href="#contact" class="btn-o">Solicită cont pentru flota ta</a></div>
+<div class="loc">📍 Fundal: Fluviul Dunărea la Galați — Nod strategic de navigație fluvială și maritimă</div>
+</div></section>
 
-        /* Hero cu Dunarea la Galati pe fundal */
-        .hero {
-            position: relative;
-            min-height: 620px;
-            display: flex;
-            align-items: center;
-            color: #fff;
-            background-color: var(--navy-dark);
-            background-image:
-                linear-gradient(135deg, rgba(5, 22, 30, 0.90) 0%, rgba(8, 38, 48, 0.78) 55%, rgba(5, 22, 30, 0.88) 100%),
-                url('https://wikimedia.org');
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-            border-bottom: 4px solid var(--red-buoy);
-            padding: 90px 0;
-        }
-        .hero-content { max-width: 780px; margin: 0 auto; text-align: center; }
-        .pill {
-            display: inline-flex; align-items: center; gap: 8px;
-            background: rgba(13, 148, 136, 0.2); border: 1px solid rgba(94, 234, 212, 0.35);
-            color: var(--teal-light); padding: 7px 16px; border-radius: 999px;
-            font-size: 13px; font-weight: 600; margin-bottom: 22px;
-        }
-        .pill-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--red-buoy); }
-        .hero h1 { font-size: clamp(34px, 5vw, 56px); font-weight: 800; line-height: 1.12; letter-spacing: -1px; margin-bottom: 20px; }
-        .hero h1 span { color: var(--teal-light); }
-        .hero p { font-size: 18px; color: #e2e8f0; max-width: 660px; margin: 0 auto 34px; }
-        .hero-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
-        .btn-outline {
-            background: rgba(10, 36, 49, 0.85); color: var(--teal-light); padding: 14px 28px;
-            border-radius: 12px; text-decoration: none; font-weight: 600; font-size: 15px;
-            border: 1px solid rgba(94, 234, 212, 0.4); transition: 0.2s;
-        }
-        .btn-outline:hover { background: rgba(20, 184, 166, 0.2); }
-        .hero .btn-red { padding: 15px 30px; font-size: 15px; border-radius: 12px; }
-        .location-tag {
-            margin-top: 38px; font-size: 12px; color: rgba(203, 213, 225, 0.75);
-            letter-spacing: 0.5px;
-        }
+<section id="avantaje" class="sec"><div class="c">
+<div class="head"><span class="kick">Simplitate &amp; Control</span><h2>Construit pentru realitatea de la bord și birou</h2><p>Totul este organizat clar pe fiecare navă, fără meniuri inutile.</p></div>
+<div class="g3">
+<div class="card"><div class="num">01</div><h3>O navă sau o flotă completă</h3><p>Începi cu o singură navă și extinzi oricând la zeci de împingătoare, barje sau remorchere, în același panou intuitiv.</p></div>
+<div class="card"><div class="num r">02</div><h3>Izolare strictă pe fiecare navă</h3><p>Tu decizi cine ce vede. Un utilizator primește drepturi doar pe nava lui și nu poate vizualiza alte nave din flotă.</p></div>
+<div class="card"><div class="num">03</div><h3>Operare rapidă de oriunde</h3><p>Interfață optimizată pentru telefon, tabletă sau laptop, direct din timonerie sau de la sediul companiei.</p></div>
+</div>
+</div></section>
 
-        /* Sectiune Avantaje */
-        .section { padding: 85px 0; }
-        .section-head { text-align: center; max-width: 640px; margin: 0 auto 54px; }
-        .kicker { color: var(--red-buoy); font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 1.5px; }
-        .section-head h2 { font-size: 34px; font-weight: 800; margin-top: 8px; color: var(--navy-dark); }
-        .section-head p { color: var(--text-muted); margin-top: 10px; font-size: 16px; }
-        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 26px; }
-        .card {
-            background: #fff; padding: 34px; border-radius: 18px;
-            border: 1px solid rgba(15, 118, 110, 0.14);
-            box-shadow: 0 10px 30px rgba(5, 22, 30, 0.04);
-        }
-        .card-num {
-            width: 46px; height: 46px; border-radius: 12px; background: var(--navy-mid);
-            color: var(--teal-light); display: flex; align-items: center; justify-content: center;
-            font-weight: 800; font-size: 18px; margin-bottom: 20px;
-        }
-        .card-num.red { background: var(--red-buoy); color: #fff; }
-        .card h3 { font-size: 20px; font-weight: 700; margin-bottom: 10px; }
-        .card p { color: var(--text-muted); font-size: 15px; }
+<section id="demo" class="sim"><div class="c">
+<div class="head"><span class="kick">Demonstrație Interactivă</span><h2>Selectarea navei și controlul drepturilor</h2><p>Apasă pe butoanele de mai jos pentru a vedea diferența dintre contul tău de Administrator și contul unui utilizator cu drepturi pe o singură navă.</p></div>
+<div class="rsw">
+<button id="btnAdmin" class="rbtn aa" onclick="setRole('admin')">⚓ Cont Administrator (Tu — vezi toate navele)</button>
+<button id="btnOp" class="rbtn" onclick="setRole('operator')">🔒 Cont Operator (Drept doar pe „M/N Galați 1”)</button>
+</div>
+<div class="sbox">
+<div class="stop">
+<div><p style="font-size:12px;color:#5eead4;text-transform:uppercase;font-weight:700">1. Selectează nava disponibilă contului tău:</p><div class="slist" id="shipButtons"></div></div>
+<span id="accessBadge" class="st ba">Acces complet: 3 nave vizibile</span>
+</div>
+<div class="sdet">
+<div class="dc"><div class="dl">Navă activă selectată</div><div class="dv" id="selectedShipName">M/N Galați 1</div><div class="ds">● Status: Operațională pe Dunăre</div></div>
+<div class="dc"><div class="dl">Documente &amp; Registru</div><div class="dv">100% În termen</div><div class="ds">Certificate ANR și inspecții valide</div></div>
+<div class="dc"><div class="dl">Vizibilitate flotă</div><div class="dv" id="permTitle">Administrator Flotă</div><div class="ds" id="permDesc">Poți acorda sau retrage drepturi pe nave</div></div>
+</div>
+</div>
+</div></section>
 
-        /* Simulator Interactiv */
-        .sim-section { background: var(--navy-dark); color: #fff; padding: 85px 0; border-top: 1px solid rgba(20,184,166,0.2); border-bottom: 1px solid rgba(20,184,166,0.2); }
-        .sim-section .section-head h2 { color: #fff; }
-        .sim-section .section-head p { color: #94a3b8; }
-        .role-switch { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 32px; }
-        .role-btn {
-            padding: 13px 22px; border-radius: 12px; font-size: 14px; font-weight: 700;
-            border: 1px solid rgba(20, 184, 166, 0.35); background: var(--navy-mid);
-            color: #cbd5e1; cursor: pointer; transition: 0.2s;
-        }
-        .role-btn.active-admin { background: var(--teal-accent); color: var(--navy-dark); border-color: var(--teal-accent); }
-        .role-btn.active-op { background: var(--red-buoy); color: #fff; border-color: var(--red-buoy); }
-
-        .sim-box {
-            background: var(--navy-mid); border: 1px solid rgba(20, 184, 166, 0.3);
-            border-radius: 20px; padding: 32px; box-shadow: 0 25px 50px rgba(0,0,0,0.4);
-        }
-        .sim-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; padding-bottom: 24px; border-bottom: 1px solid rgba(255,255,255,0.08); }
-        .ship-list { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
-        .ship-btn {
-            padding: 10px 18px; border-radius: 10px; background: var(--navy-dark);
-            border: 1px solid rgba(20, 184, 166, 0.3); color: #cbd5e1; font-weight: 600;
-            font-size: 14px; cursor: pointer; transition: 0.2s;
-        }
-        .ship-btn.selected { border-color: var(--teal-light); background: rgba(20, 184, 166, 0.2); color: #fff; }
-        .status-badge { padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; }
-        .badge-admin { background: rgba(20, 184, 166, 0.2); color: var(--teal-light); }
-        .badge-op { background: rgba(225, 29, 72, 0.22); color: #fda4af; }
-
-        .sim-details { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 24px; }
-        .detail-card { background: rgba(5, 22, 30, 0.7); padding: 20px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.07); }
-        .detail-label { font-size: 12px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px; }
-        .detail-val { font-size: 19px; font-weight: 700; color: #fff; margin-top: 6px; }
-        .detail-sub { font-size: 13px; color: var(--teal-light); margin-top: 4px; }
-        .detail-sub.red { color: #fda4af; }
-
-        /* Contact */
-        .form-card { max-width: 580px; margin: 0 auto; background: #fff; padding: 38px; border-radius: 20px; border: 1px solid rgba(15,118,110,0.15); box-shadow: 0 15px 35px rgba(5,22,30,0.05); }
-        .form-group { margin-bottom: 18px; }
-        .form-group label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; color: var(--navy-dark); }
-        .form-group input, .form-group select {
-            width: 100%; padding: 13px 16px; border-radius: 10px; border: 1px solid #cbd5e1;
-            font-size: 15px; font-family: inherit;
-        }
-        .form-group input:focus, .form-group select:focus { outline: none; border-color: var(--teal-accent); }
-
-        footer { background: var(--navy-dark); color: #94a3b8; text-align: center; padding: 32px 24px; font-size: 14px; border-top: 3px solid var(--red-buoy); }
-
-        @media (max-width: 768px) {
+<section id="contact" class="sec"><div class="c">
+<div class="head"><span class="kick">Începe Acum</span><h2>Configurează-ți flota pe Flotnav</h2><p>Lasă-ne datele tale și pregătim structura de conturi și permisiuni pentru navele tale.</p></div>
+<form class="fcard" onsubmit="event.preventDefault();alert('Mulțumim! Cererea ta a fost înregistrată.');">

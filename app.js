@@ -5,7 +5,7 @@ let currentShip = 'Nava Camelia';
 function render() {
   const vis = currentRole === 'admin' ? allShips : ['Nava Camelia'];
   if (!vis.includes(currentShip)) {
-    currentShip = vis;
+    currentShip = vis[0];
   }
 
   document.getElementById('shipButtons').innerHTML = vis.map(s =>
@@ -41,6 +41,10 @@ function setRole(role) {
 }
 
 function selectShip(ship) {
+  if (ship === 'Nava Camelia') {
+    window.location.href = 'nava-camelia.html';
+    return;
+  }
   currentShip = ship;
   render();
 }

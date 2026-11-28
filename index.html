@@ -1,22 +1,151 @@
 <!DOCTYPE html>
-<html lang="ro">
+<html lang="ro" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Site-ul meu</title>
+    <title>Flotnav — Administrare Simplă pentru Nave și Flote Fluviale & Maritime</title>
     <script src="https://tailwindcss.com"></script>
+    <script defer src="https://jsdelivr.net"></script>
+    <style>
+        .bg-maritime-deep {
+            background-color: #05161e;
+            background-image: radial-gradient(circle at 80% 10%, rgba(13, 148, 136, 0.18), transparent 45%),
+                              radial-gradient(circle at 15% 80%, rgba(225, 29, 72, 0.12), transparent 40%);
+        }
+        .wave-pattern {
+            background-image: radial-gradient(rgba(20, 184, 166, 0.15) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+    </style>
 </head>
-<body class="bg-slate-900 text-white flex items-center justify-center min-h-screen p-6">
-    <div class="max-w-xl text-center space-y-6">
-        <span class="px-3 py-1 text-sm bg-emerald-500/20 text-emerald-400 rounded-full font-medium">
-            În curând online
-        </span>
-        <h1 class="text-4xl md:text-5xl font-bold tracking-tight">
-            Bine ai venit pe noul meu site!
-        </h1>
-        <p class="text-slate-400 text-lg">
-            Lucrăm la ceva grozav. Revino în curând pentru a descoperi proiectul nostru.
-        </p>
-    </div>
-</body>
-</html>
+<body class="bg-[#f4f8f8] text-slate-800 font-sans antialiased">
+
+    <!-- Bara de navigare -->
+    <header class="bg-[#05161e]/95 backdrop-blur-md sticky top-0 z-50 border-b border-teal-900/50">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3 text-white font-bold text-2xl tracking-tight">
+                <span class="relative w-9 h-9 rounded-lg bg-gradient-to-br from-teal-500 to-cyan-700 flex items-center justify-center text-white font-extrabold shadow-md">
+                    F
+                    <span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-rose-600 ring-2 ring-[#05161e]"></span>
+                </span>
+                <span>Flot<span class="text-teal-400">nav</span></span>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-teal-100/80">
+                <a href="#functionalitati" class="hover:text-teal-300 transition">Avantaje</a>
+                <a href="#demo-permisiuni" class="hover:text-teal-300 transition">Selecție & Drepturi Navă</a>
+                <a href="#contact" class="hover:text-teal-300 transition">Solicită Acces</a>
+            </nav>
+
+            <a href="#contact" class="px-5 py-2.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-semibold text-sm transition shadow-lg shadow-rose-900/30">
+                Intră în platformă
+            </a>
+        </div>
+    </header>
+
+    <!-- Secțiunea Principală (Hero) -->
+    <section class="bg-maritime-deep text-white py-20 md:py-28 px-6 relative overflow-hidden border-b-4 border-rose-600">
+        <div class="absolute inset-0 wave-pattern opacity-40 pointer-events-none"></div>
+        <div class="max-w-5xl mx-auto text-center space-y-6 relative z-10">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-teal-950/80 border border-teal-500/30 text-teal-300 text-sm font-medium">
+                <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
+                Management naval & fluvial fără complicații
+            </div>
+
+            <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight leading-tight">
+                Administrează o navă sau o întreagă flotă, <span class="text-transparent bg-clip-text bg-gradient-to-r from-teal-300 to-emerald-400">simplu și clar.</span>
+            </h1>
+
+            <p class="text-lg md:text-xl text-slate-300 max-w-3xl mx-auto leading-relaxed">
+                Un singur panou intuitiv pentru operarea navelor fluviale și maritime. Fiecare utilizator își selectează nava alocată și vede exclusiv datele la care i-ai acordat drepturi.
+            </p>
+
+            <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#demo-permisiuni" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-base transition shadow-xl shadow-rose-950/50">
+                    Testează selecția navei
+                </a>
+                <a href="#contact" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-[#0b2733] hover:bg-[#103545] text-teal-200 font-semibold text-base border border-teal-700/60 transition">
+                    Cere cont pentru flota ta
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Avantaje Cheie -->
+    <section id="functionalitati" class="py-20 px-6 max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-16">
+            <span class="text-rose-600 font-bold text-xs uppercase tracking-widest">Control Total & Simplitate</span>
+            <h2 class="text-3xl md:text-4xl font-bold text-[#061822] mt-2">Construit pentru realitatea de la bord și birou</h2>
+            <p class="text-slate-600 mt-3">Fără meniuri complicate sau funcții inutile. Totul este organizat clar pe fiecare navă în parte.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-teal-900/10 hover:border-teal-500/40 transition relative overflow-hidden">
+                <div class="w-12 h-12 rounded-xl bg-[#07222e] text-teal-400 flex items-center justify-center font-bold text-xl mb-5 border border-teal-700/40">
+                    01
+                </div>
+                <h3 class="text-xl font-bold text-[#061822] mb-2">O navă sau zeci de nave</h3>
+                <p class="text-slate-600 leading-relaxed">
+                    Indiferent dacă operezi o singură navă sau o flotă completă de împingătoare, barje și remorchere, administrarea rămâne la fel de ușoară.
+                </p>
+            </div>
+
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-teal-900/10 hover:border-rose-500/40 transition relative overflow-hidden">
+                <div class="w-12 h-12 rounded-xl bg-rose-600 text-white flex items-center justify-center font-bold text-xl mb-5 shadow-md shadow-rose-600/20">
+                    02
+                </div>
+                <h3 class="text-xl font-bold text-[#061822] mb-2">Izolare strictă a drepturilor</h3>
+                <p class="text-slate-600 leading-relaxed">
+                    Tu acorzi permisiunile. Comandantul sau operatorul selectează nava sa și nu poate vedea sau accesa alte nave din flotă la care nu are drepturi.
+                </p>
+            </div>
+
+            <div class="bg-white p-8 rounded-2xl shadow-sm border border-teal-900/10 hover:border-teal-500/40 transition relative overflow-hidden">
+                <div class="w-12 h-12 rounded-xl bg-[#07222e] text-teal-400 flex items-center justify-center font-bold text-xl mb-5 border border-teal-700/40">
+                    03
+                </div>
+                <h3 class="text-xl font-bold text-[#061822] mb-2">Acces rapid de oriunde</h3>
+                <p class="text-slate-600 leading-relaxed">
+                    Funcționează fluent pe telefon, tabletă sau laptop, direct din timonerie, din port sau de la sediul companiei.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Simulator Interactiv de Selecție și Permisiuni -->
+    <section id="demo-permisiuni" class="py-20 px-6 bg-[#061822] text-white border-y border-teal-900/60" x-data="{ role: 'admin', selectedShip: 'M/N Dunărea 1' }">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-rose-500 font-bold text-xs uppercase tracking-widest">Demonstrație Interactivă</span>
+                <h2 class="text-3xl md:text-4xl font-bold mt-2">Selectarea navei și controlul vizibilității</h2>
+                <p class="text-teal-100/70 mt-3">
+                    Comută între contul tău de <strong>Administrator Flotă</strong> și contul unui <strong>Utilizator restricționat</strong> pentru a vedea cum dispar automat navele la care nu are drepturi.
+                </p>
+            </div>
+
+            <!-- Butoane Comutare Rol -->
+            <div class="flex flex-wrap justify-center gap-3 mb-8">
+                <button @click="role = 'admin'; selectedShip = 'M/N Dunărea 1'"
+                    :class="role === 'admin' ? 'bg-teal-500 text-[#05161e] font-bold shadow-lg shadow-teal-500/20' : 'bg-[#0b2633] text-teal-200 hover:bg-[#103445] border border-teal-800'"
+                    class="px-5 py-3 rounded-xl text-sm transition cursor-pointer">
+                    ⚓ Cont Administrator (Tu — vezi toate navele)
+                </button>
+                <button @click="role = 'operator'; selectedShip = 'M/N Dunărea 1'"
+                    :class="role === 'operator' ? 'bg-rose-600 text-white font-bold shadow-lg shadow-rose-600/30' : 'bg-[#0b2633] text-teal-200 hover:bg-[#103445] border border-teal-800'"
+                    class="px-5 py-3 rounded-xl text-sm transition cursor-pointer">
+                    🔒 Cont Operator (Drept doar pe „M/N Dunărea 1”)
+                </button>
+            </div>
+
+            <!-- Panou de Comandă Simulat -->
+            <div class="bg-[#0a2330] border border-teal-800/70 rounded-2xl p-6 md:p-8 shadow-2xl">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-teal-900/80">
+                    <div>
+                        <p class="text-xs text-teal-300/80 uppercase tracking-wider font-semibold">1. Selectează nava din lista disponibilă contului tău:</p>
+                        <div class="mt-3 flex flex-wrap gap-2.5">
+                            <!-- Nava 1 (vizibilă pentru amândoi) -->
+                            <button @click="selectedShip = 'M/N Dunărea 1'"
+                                :class="selectedShip === 'M/N Dunărea 1' ? 'border-teal-400 bg-teal-500/20 text-white ring-1 ring-teal-400' : 'border-teal-800 bg-[#061822] text-teal-200/70 hover:text-white'"
+                                class="px-4 py-2.5 rounded-xl border text-sm font-semibold transition cursor-pointer">
+                                🚢 M/N Dunărea 1
+                            </button>

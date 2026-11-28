@@ -5,69 +5,49 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Flotnav — Administrare Nave și Flote | Dunărea la Galați</title>
 <style>
-:root{--navy:#04151d;--navy2:#092431;--teal:#14b8a6;--teal2:#5eead4;--red:#e11d48;--red2:#f43f5e;--bg:#f1f7f7;--text:#061822;--muted:#475569}
+:root{--navy:#05161e;--navy2:#0a2431;--teal:#14b8a6;--teal2:#5eead4;--red:#e11d48;--red2:#f43f5e;--bg:#f2f7f7;--text:#061822;--muted:#475569}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
 body{background:var(--bg);color:var(--text);line-height:1.6}
-header{background:rgba(4,21,29,.94);backdrop-filter:blur(10px);position:sticky;top:0;z-index:100;border-bottom:1px solid rgba(20,184,166,.3)}
+header{background:rgba(5,22,30,.95);position:sticky;top:0;z-index:100;border-bottom:1px solid rgba(20,184,166,.3)}
 .c{max-width:1120px;margin:0 auto;padding:0 24px}
 .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
 .logo{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-size:24px;font-weight:800}
-.badge{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,#0f766e,#064e3b);border:1px solid #2dd4bf;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;position:relative}
-.dot{position:absolute;top:-4px;right:-4px;width:12px;height:12px;border-radius:50%;background:var(--red);border:2px solid var(--navy);animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.25);opacity:.75}}
+.badge{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,#14b8a6,#0f766e);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;position:relative}
+.dot{position:absolute;top:-3px;right:-3px;width:11px;height:11px;border-radius:50%;background:var(--red);border:2px solid var(--navy)}
 .logo span{color:var(--teal2)}
 .links{display:flex;gap:28px}
 .links a{color:#cbd5e1;text-decoration:none;font-size:14px;font-weight:600}
 .links a:hover{color:var(--teal2)}
-.btn-r{background:var(--red);color:#fff;padding:11px 22px;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px;border:none;cursor:pointer;display:inline-block;box-shadow:0 6px 20px rgba(225,29,72,.4)}
+.btn-r{background:var(--red);color:#fff;padding:11px 22px;border-radius:10px;text-decoration:none;font-weight:700;font-size:14px;border:none;cursor:pointer;display:inline-block;box-shadow:0 6px 20px rgba(225,29,72,.35)}
 .btn-r:hover{background:var(--red2)}
-
-/* Hero cu imagine reala de fluviu/nave + geamandura + valuri */
-.hero{
-position:relative;min-height:640px;display:flex;align-items:center;color:#fff;overflow:hidden;
-background-color:var(--navy);
-background-image:
-linear-gradient(180deg,rgba(4,21,29,.72) 0%,rgba(6,34,44,.62) 55%,rgba(4,21,29,.92) 100%),
-url('https://unsplash.com');
-background-size:cover;background-position:center 60%;padding:80px 0 110px;
-}
-.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:center;position:relative;z-index:2}
-.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(4,21,29,.8);border:1px solid rgba(94,234,212,.45);color:var(--teal2);padding:7px 16px;border-radius:999px;font-size:13px;font-weight:600;margin-bottom:20px}
+.hero{position:relative;min-height:600px;display:flex;align-items:center;color:#fff;overflow:hidden;background-color:var(--navy);background-image:linear-gradient(180deg,rgba(5,22,30,.78) 0%,rgba(8,38,48,.68) 55%,rgba(5,22,30,.92) 100%),url('https://unsplash.com');background-size:cover;background-position:center;padding:85px 0 110px}
+.hero-in{max-width:780px;margin:0 auto;text-align:center;position:relative;z-index:2}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(5,22,30,.82);border:1px solid rgba(94,234,212,.45);color:var(--teal2);padding:7px 16px;border-radius:999px;font-size:13px;font-weight:600;margin-bottom:20px}
 .pdot{width:8px;height:8px;border-radius:50%;background:var(--red)}
-.hero h1{font-size:clamp(32px,4.5vw,52px);font-weight:800;line-height:1.14;margin-bottom:18px;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.hero h1{font-size:clamp(32px,5vw,54px);font-weight:800;line-height:1.15;margin-bottom:18px;text-shadow:0 2px 12px rgba(0,0,0,.5)}
 .hero h1 span{color:var(--teal2)}
-.hero p{font-size:17px;color:#f1f5f9;max-width:600px;margin-bottom:30px;text-shadow:0 1px 8px rgba(0,0,0,.6)}
-.acts{display:flex;gap:14px;flex-wrap:wrap}
-.btn-o{background:rgba(4,21,29,.85);color:var(--teal2);padding:13px 26px;border-radius:10px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid rgba(94,234,212,.5)}
+.hero p{font-size:18px;color:#e2e8f0;max-width:650px;margin:0 auto 32px;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.acts{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn-o{background:rgba(10,36,49,.88);color:var(--teal2);padding:13px 26px;border-radius:10px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid rgba(94,234,212,.45)}
 .btn-o:hover{background:rgba(20,184,166,.2)}
-
-/* Card Geamandura & Senal Fluvial */
-.buoy-card{
-background:rgba(4,21,29,.84);backdrop-filter:blur(12px);border:1px solid rgba(94,234,212,.3);
-border-radius:20px;padding:24px;text-align:center;box-shadow:0 20px 45px rgba(0,0,0,.45);
-}
-.buoy-svg{width:130px;height:150px;margin:0 auto;animation:float 3.5s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
-.buoy-title{font-size:14px;font-weight:700;color:var(--teal2);margin-top:8px}
-.buoy-sub{font-size:12px;color:#cbd5e1;margin-top:4px}
-
-/* Valuri la baza Hero */
-.waves{position:absolute;bottom:0;left:0;width:100%;height:55px;z-index:2;pointer-events:none}
-
+.loc{margin-top:34px;font-size:12px;color:rgba(226,232,240,.85)}
+.buoy-l,.buoy-r{position:absolute;bottom:52px;width:54px;opacity:.9;z-index:2;pointer-events:none;animation:bob 3.5s ease-in-out infinite}
+.buoy-l{left:7%}
+.buoy-r{right:7%;animation-delay:1.5s}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+.waves{position:absolute;bottom:0;left:0;width:100%;height:50px;z-index:2;pointer-events:none}
 .sec{padding:80px 0}
 .head{text-align:center;max-width:640px;margin:0 auto 50px}
 .kick{color:var(--red);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1.5px}
 .head h2{font-size:32px;font-weight:800;margin-top:8px}
 .head p{color:var(--muted);margin-top:10px}
 .g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
-.card{background:#fff;padding:32px;border-radius:16px;border:1px solid rgba(15,118,110,.15);box-shadow:0 8px 24px rgba(5,22,30,.05)}
-.icon-box{width:50px;height:50px;border-radius:12px;background:var(--navy2);color:var(--teal2);display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:18px;border:1px solid rgba(20,184,166,.3)}
-.icon-box.r{background:var(--red);color:#fff;border-color:var(--red)}
+.card{background:#fff;padding:32px;border-radius:16px;border:1px solid rgba(15,118,110,.15);box-shadow:0 8px 24px rgba(5,22,30,.04)}
+.num{width:44px;height:44px;border-radius:10px;background:var(--navy2);color:var(--teal2);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;margin-bottom:18px}
+.num.r{background:var(--red);color:#fff}
 .card h3{font-size:20px;font-weight:700;margin-bottom:8px}
 .card p{color:var(--muted);font-size:15px}
-
-/* Simulator */
 .sim{background:var(--navy);color:#fff;padding:80px 0;border-top:3px solid var(--red);border-bottom:3px solid var(--red)}
 .sim .head h2{color:#fff}
 .sim .head p{color:#94a3b8}
@@ -84,23 +64,20 @@ border-radius:20px;padding:24px;text-align:center;box-shadow:0 20px 45px rgba(0,
 .ba{background:rgba(20,184,166,.2);color:var(--teal2)}
 .bo{background:rgba(225,29,72,.25);color:#fda4af}
 .sdet{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:22px}
-.dc{background:rgba(4,21,29,.8);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,.08)}
+.dc{background:rgba(5,22,30,.75);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,.08)}
 .dl{font-size:11px;color:#94a3b8;text-transform:uppercase}
 .dv{font-size:18px;font-weight:700;color:#fff;margin-top:5px}
 .ds{font-size:13px;color:var(--teal2);margin-top:4px}
 .ds.red{color:#fda4af}
-
-/* Contact */
-.fcard{max-width:560px;margin:0 auto;background:#fff;padding:36px;border-radius:18px;border:1px solid rgba(15,118,110,.15);box-shadow:0 12px 30px rgba(4,21,29,.06)}
+.fcard{max-width:560px;margin:0 auto;background:#fff;padding:36px;border-radius:18px;border:1px solid rgba(15,118,110,.15)}
 .fg{margin-bottom:16px}
-.fg label{display:block;font-size:14px;font-weight:600;margin-bottom:6px;color:var(--navy)}
+.fg label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
 .fg input,.fg select{width:100%;padding:12px 14px;border-radius:10px;border:1px solid #cbd5e1;font-size:15px}
-footer{background:var(--navy);color:#94a3b8;text-align:center;padding:32px 24px;font-size:14px}
-@media(max-width:850px){.hero-grid{grid-template-columns:1fr;text-align:center}.hero p{margin:0 auto 28px}.acts{justify-content:center}.links{display:none}}
+footer{background:var(--navy);color:#94a3b8;text-align:center;padding:30px 24px;font-size:14px}
+@media(max-width:768px){.links,.buoy-l,.buoy-r{display:none}}
 </style>
 </head>
 <body>
-
 <header><div class="c nav">
 <a href="#" class="logo"><span class="badge">⚓<span class="dot"></span></span>Flot<span>nav</span></a>
 <nav class="links"><a href="#avantaje">Avantaje</a><a href="#demo">Selecție &amp; Drepturi Navă</a><a href="#contact">Solicită Acces</a></nav>
@@ -108,41 +85,44 @@ footer{background:var(--navy);color:#94a3b8;text-align:center;padding:32px 24px;
 </div></header>
 
 <section class="hero">
-<div class="c hero-grid">
-<div>
-<div class="pill"><span class="pdot"></span>Dunărea la Galați • Navigație Fluvială &amp; Maritimă</div>
+<svg class="buoy-l" viewBox="0 0 60 90" fill="none">
+<circle cx="30" cy="10" r="5" fill="#f43f5e"/>
+<rect x="27" y="15" width="6" height="16" fill="#cbd5e1"/>
+<path d="M18 31H42L48 62H12L18 31Z" fill="#e11d48"/>
+<path d="M15 46H45L47 54H13L15 46Z" fill="#ffffff"/>
+<path d="M8 65C18 60 28 70 38 65C45 62 50 64 54 66" stroke="#5eead4" stroke-width="3" stroke-linecap="round"/>
+</svg>
+<svg class="buoy-r" viewBox="0 0 60 90" fill="none">
+<circle cx="30" cy="10" r="5" fill="#14b8a6"/>
+<rect x="27" y="15" width="6" height="16" fill="#cbd5e1"/>
+<polygon points="30,28 46,62 14,62" fill="#0d9488"/>
+<path d="M8 65C18 60 28 70 38 65C45 62 50 64 54 66" stroke="#5eead4" stroke-width="3" stroke-linecap="round"/>
+</svg>
+<div class="c hero-in">
+<div class="pill"><span class="pdot"></span>Management naval &amp; fluvial • Dunărea la Galați &amp; Mare</div>
 <h1>Administrează o navă sau o întreagă flotă, <span>fără complicații.</span></h1>
-<p>De la șenalul navigabil al Dunării până la operarea portuară: fiecare utilizator își selectează nava alocată și vede strict datele la care i-ai acordat drepturi.</p>
+<p>Platformă modernă pentru operarea navelor. Fiecare utilizator își selectează nava alocată și are acces strict la datele la care i-ai acordat drepturi — fără a vedea alte nave din flotă.</p>
 <div class="acts">
 <a href="#demo" class="btn-r">Testează selecția navei</a>
 <a href="#contact" class="btn-o">Solicită cont pentru flota ta</a>
 </div>
+<div class="loc">📍 Dunărea la Galați • Balizaj fluvial &amp; control navigație</div>
 </div>
-
-<!-- Ilustratie Geamandura Fluviala / Baliza Rosie-Alba -->
-<div class="buoy-card">
-<svg class="buoy-svg" viewBox="0 0 140 160" fill="none" xmlns="http://w3.org">
-<circle cx="70" cy="22" r="7" fill="#f43f5e"/>
-<circle cx="70" cy="22" r="14" stroke="#f43f5e" stroke-width="2" stroke-dasharray="3 3"/>
-<rect x="65" y="29" width="10" height="22" fill="#cbd5e1"/>
-<path d="M52 51H88L96 82H44L52 51Z" fill="#e11d48"/>
-<path d="M44 82H96L104 112H36L44 82Z" fill="#f8fafc"/>
-<path d="M36 112H104L110 128H30L36 112Z" fill="#e11d48"/>
-<path d="M12 132C28 124 44 140 60 132C76 124 92 140 108 132C118 127 124 130 130 132" stroke="#5eead4" stroke-width="4" stroke-linecap="round"/>
-<path d="M20 145C36 138 52 152 68 145C84 138 100 152 118 145" stroke="#14b8a6" stroke-width="3" stroke-linecap="round"/>
-</svg>
-<div class="buoy-title">Balizaj &amp; Control Șenal</div>
-<div class="buoy-sub">Sector Galați • Km 150 Dunăre<br>Fiecare navă pe ruta și drepturile ei</div>
-</div>
-</div>
-
-<!-- Valuri de apa la baza sectiunii -->
-<svg class="waves" viewBox="0 0 1440 60" preserveAspectRatio="none">
-<path fill="#f1f7f7" d="M0,32L80,37.3C160,43,320,53,480,48C640,43,800,21,960,18.7C1120,16,1280,32,1360,40L1440,48L1440,60L0,60Z"></path>
+<svg class="waves" viewBox="0 0 1440 50" preserveAspectRatio="none">
+<path fill="#f2f7f7" d="M0,25L80,30C160,35,320,45,480,40C640,35,800,15,960,14C1120,13,1280,28,1360,35L1440,42L1440,50L0,50Z"></path>
 </svg>
 </section>
 
 <section id="avantaje" class="sec"><div class="c">
-<div class="head"><span class="kick">Navigație Clară &amp; Sigură</span><h2>Construit pentru realitatea de la bord și birou</h2><p>Fără meniuri complicate. Totul este organizat clar pe fiecare navă în parte.</p></div>
+<div class="head"><span class="kick">Simplitate &amp; Control</span><h2>Construit pentru realitatea de la bord și birou</h2><p>Totul este organizat clar pe fiecare navă, fără meniuri inutile.</p></div>
 <div class="g3">
-<div class="card"><div class="icon-box">🚢</div><h3>O navă sau o flotă completă</h3><p>Începi cu o singură navă și extinzi oricând la zeci de împingătoare, barje sau remorchere, în același panou intuitiv.</p></div>
+<div class="card"><div class="num">01</div><h3>O navă sau o flotă completă</h3><p>Începi cu o singură navă și extinzi oricând la zeci de împingătoare, barje sau remorchere, în același panou intuitiv.</p></div>
+<div class="card"><div class="num r">02</div><h3>Izolare strictă pe fiecare navă</h3><p>Tu decizi cine ce vede. Un utilizator primește drepturi doar pe nava lui și nu poate vizualiza alte nave din flotă.</p></div>
+<div class="card"><div class="num">03</div><h3>Operare rapidă de oriunde</h3><p>Interfață optimizată pentru telefon, tabletă sau laptop, direct din timonerie sau de la sediul companiei.</p></div>
+</div>
+</div></section>
+
+<section id="demo" class="sim"><div class="c">
+<div class="head"><span class="kick">Demonstrație Interactivă</span><h2>Selectarea navei și controlul drepturilor</h2><p>Apasă pe butoanele de mai jos pentru a vedea diferența dintre contul tău de Administrator și contul unui utilizator cu drepturi pe o singură navă.</p></div>
+<div class="rsw">
+<button id="btnAdmin" class="rbtn aa" onclick="setRole('admin')">⚓ Cont Administrator (Tu — vezi toate navele)</button>
